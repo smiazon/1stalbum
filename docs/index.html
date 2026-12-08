@@ -320,8 +320,8 @@ const SONGS = [
   { at: '2026-11-05T20:30:00-05:00', date: '2026-11-06T00:00:00-05:00', src: 'tracks/04.mp3', title: 'BABY MONKEY' },
   { at: '2026-11-13T00:00:00-05:00', src: 'tracks/05.mp3', title: 'CHINA' },
   { at: '2026-11-20T00:00:00-05:00', src: 'tracks/06.mp3', title: 'IM SO LONELY' },
-  { at: '2026-11-27T00:00:00-05:00', src: null, title: null },
-  { at: '2026-12-04T00:00:00-05:00', src: null, title: null },
+  { at: '2026-11-27T00:00:00-05:00', src: 'tracks/07.mp3', title: 'REVOLUTION' },
+  { at: '2026-12-04T00:00:00-05:00', src: 'tracks/08.mp3', title: 'DREAMS TO REMEMBER' },
   { at: '2026-12-11T00:00:00-05:00', src: null, title: null },
   { at: '2026-12-18T00:00:00-05:00', src: null, title: null },
   { at: '2026-12-25T00:00:00-05:00', src: null, title: null },
@@ -876,7 +876,77 @@ function frameLonely() {
     ox.beginPath(); ox.moveTo(x, y); ox.lineTo(x + M * .002, y - M * .018); ox.stroke();
   }
 }
-const LOOK = { 0: () => frame(performance.now()), 1: () => frameRender(performance.now()), 2: frameTrip, 3: frameSun, 5: frameLonely };
+
+/* ---------------- CHINA: colour ripples ----------------
+   Flat discs of bright colour burst from the middle on the beat and spread until each becomes
+   the new background. Clean edges, nothing else. */
+const CHINA_COLORS = ['#e8392b', '#f5b700', '#14a37f', '#ff6fa5', '#2f6fe0', '#ff8a1f', '#9b5de5'];
+const china = { bg: '#e8392b', ripples: [], next: 0, k: 0 };
+function frameChina() {
+  const W = out.width, H = out.height, t = viz.t, K = viz.kick, B = viz.bass, far = Math.hypot(W, H) * .62;
+  if ((K > .95 && t > china.next) || t > china.next + .35) {               // a new colour on the beat (and never long without one), so there are always several bands
+    let c; do { c = CHINA_COLORS[(china.k = (china.k + 1 + Math.floor(Math.random() * 3)) % CHINA_COLORS.length)]; } while (c === china.bg || c === china.ripples.at(-1)?.c);
+    china.ripples.push({ c, t0: t, x: W * (.5 + (Math.random() - .5) * .16), y: H * (.5 + (Math.random() - .5) * .16) });
+    china.next = t + .55;
+  }
+  ox.globalCompositeOperation = 'source-over'; ox.globalAlpha = 1;
+  ox.fillStyle = china.bg; ox.fillRect(0, 0, W, H);
+  for (const r of china.ripples) {
+    const a = Math.min(1, (t - r.t0) / 3.4), e = 1 - Math.pow(1 - a, 2.2);
+    ox.fillStyle = r.c; ox.beginPath(); ox.arc(r.x, r.y, e * far * (1 + B * .04), 0, Math.PI * 2); ox.fill();
+  }
+  while (china.ripples.length && t - china.ripples[0].t0 >= 3.4) china.bg = china.ripples.shift().c;   // a full one becomes the ground
+}
+
+/* ---------------- REVOLUTION: turning rings ----------------
+   Rings inside rings, each broken into segments, turning in opposite directions like a dial or
+   a record: cream on black, one ring red. They turn faster with the bass and swell on the kicks. */
+const rev = { a: 0 };
+function frameRevolution() {
+  const W = out.width, H = out.height, M = Math.min(W, H), B = viz.bass, K = viz.kick, cx = W / 2, cy = H / 2;
+  rev.a += .004 + B * .02;
+  ox.globalCompositeOperation = 'source-over'; ox.globalAlpha = 1;
+  ox.fillStyle = '#0f0e0d'; ox.fillRect(0, 0, W, H);
+  ox.lineCap = 'butt';
+  for (let i = 0; i < 7; i++) {
+    const r = M * (.08 + i * .062) * (1 + K * .03), segs = 6 + i * 3, gap = .35;
+    const dir = i % 2 ? -1 : 1, turn = rev.a * dir * (1 + i * .18);
+    ox.strokeStyle = i === 3 ? '#d1301f' : '#efe4cf';
+    ox.lineWidth = M * (.018 + (i === 3 ? .012 : 0)) * (1 + B * .35);
+    for (let k = 0; k < segs; k++) {
+      const a0 = turn + k * 2 * Math.PI / segs;
+      ox.beginPath(); ox.arc(cx, cy, r, a0, a0 + 2 * Math.PI / segs * (1 - gap)); ox.stroke();
+    }
+  }
+  ox.fillStyle = '#d1301f'; ox.beginPath(); ox.arc(cx, cy, M * .025 * (1 + B * .3), 0, Math.PI * 2); ox.fill();
+}
+
+/* ---------------- DREAMS TO REMEMBER: pastel silk ----------------
+   A dusk-blue sky; a few soft bands of pink, lilac, sky and peach drift and undulate across it
+   like silk in slow air. A few faint stars. */
+const SILK = ['#ffb3d1', '#c8b6ff', '#9ad7ff', '#ffd6a5', '#b8f2e6'];
+const dreamStars = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random() * .6, p: Math.random() * 6.3 }));
+function frameDreams() {
+  const W = out.width, H = out.height, M = Math.min(W, H), t = viz.t, B = viz.bass, Hi = viz.high;
+  ox.globalCompositeOperation = 'source-over'; ox.globalAlpha = 1;
+  const sky = ox.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#120f26'); sky.addColorStop(1, '#2a2148');
+  ox.fillStyle = sky; ox.fillRect(0, 0, W, H);
+  for (const s of dreamStars) { ox.fillStyle = `rgba(255,255,255,${(.15 + .25 * Math.sin(t * .8 + s.p) ** 2 + Hi * .2).toFixed(3)})`; ox.fillRect(s.x * W, s.y * H, Math.max(1, M / 700), Math.max(1, M / 700)); }
+  ox.globalCompositeOperation = 'screen';
+  SILK.forEach((c, i) => {
+    const base = H * (.38 + i * .1), amp = M * (.06 + B * .05), th = M * (.16 + .03 * Math.sin(t * .2 + i));
+    const k = 1.6 + i * .35, s = .12 + i * .03, ph = i * 1.7;
+    const y = (x) => base + Math.sin(x / W * Math.PI * k + t * s + ph) * amp + Math.sin(x / W * Math.PI * 3.1 - t * s * .7 + i) * amp * .35;
+    const g = ox.createLinearGradient(0, base - amp - th / 2, 0, base + amp + th / 2);
+    g.addColorStop(0, c + '00'); g.addColorStop(.5, c + '78'); g.addColorStop(1, c + '00');
+    ox.fillStyle = g; ox.beginPath();
+    for (let x = 0; x <= W; x += W / 60) ox.lineTo(x, y(x) - th / 2);
+    for (let x = W; x >= 0; x -= W / 60) ox.lineTo(x, y(x) + th / 2);
+    ox.closePath(); ox.fill();
+  });
+  ox.globalCompositeOperation = 'source-over';
+}
+const LOOK = { 0: () => frame(performance.now()), 1: () => frameRender(performance.now()), 2: frameTrip, 3: frameSun, 4: frameChina, 5: frameLonely, 6: frameRevolution, 7: frameDreams };
 
 /* ---------------- the cover ---------------- */
 function openSheet(on) {
