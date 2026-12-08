@@ -921,29 +921,54 @@ function frameRevolution() {
   ox.fillStyle = '#d1301f'; ox.beginPath(); ox.arc(cx, cy, M * .025 * (1 + B * .3), 0, Math.PI * 2); ox.fill();
 }
 
-/* ---------------- DREAMS TO REMEMBER: pastel silk ----------------
-   A dusk-blue sky; a few soft bands of pink, lilac, sky and peach drift and undulate across it
-   like silk in slow air. A few faint stars. */
-const SILK = ['#ffb3d1', '#c8b6ff', '#9ad7ff', '#ffd6a5', '#b8f2e6'];
-const dreamStars = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random() * .6, p: Math.random() * 6.3 }));
+/* ---------------- DREAMS TO REMEMBER: colour silk ----------------
+   A sky that drifts from deep violet through magenta to teal over the song. Bands of silk in vivid,
+   slowly cycling colours ripple across it, each with a bright shimmer on its edge; soft orbs of
+   light float up through it, swelling with the bass, and sparkles catch on the silk on the highs. */
+const dreamOrbs = Array.from({ length: 34 }, () => ({ x: Math.random(), y: Math.random(), r: .02 + Math.random() * .07, h: Math.random() * 360, v: .00025 + Math.random() * .0007, p: Math.random() * 6.3 }));
+const dreamSparks = [];
 function frameDreams() {
-  const W = out.width, H = out.height, M = Math.min(W, H), t = viz.t, B = viz.bass, Hi = viz.high;
+  const W = out.width, H = out.height, M = Math.min(W, H), t = viz.t, B = viz.bass, Hi = viz.high, HK = viz.hk || 0;
+  const p = audio.duration ? clamp(audio.currentTime / audio.duration, 0, 1) : 0;
+  // the sky, changing over the song
+  const hTop = 255 + p * 60 + Math.sin(t * .05) * 12, hLow = 300 - p * 120 + Math.sin(t * .04) * 15;
   ox.globalCompositeOperation = 'source-over'; ox.globalAlpha = 1;
-  const sky = ox.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#120f26'); sky.addColorStop(1, '#2a2148');
+  const sky = ox.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, `hsl(${hTop}, 55%, 9%)`); sky.addColorStop(.55, `hsl(${(hTop + hLow) / 2}, 50%, 16%)`); sky.addColorStop(1, `hsl(${hLow}, 55%, 22%)`);
   ox.fillStyle = sky; ox.fillRect(0, 0, W, H);
-  for (const s of dreamStars) { ox.fillStyle = `rgba(255,255,255,${(.15 + .25 * Math.sin(t * .8 + s.p) ** 2 + Hi * .2).toFixed(3)})`; ox.fillRect(s.x * W, s.y * H, Math.max(1, M / 700), Math.max(1, M / 700)); }
   ox.globalCompositeOperation = 'screen';
-  SILK.forEach((c, i) => {
-    const base = H * (.38 + i * .1), amp = M * (.06 + B * .05), th = M * (.16 + .03 * Math.sin(t * .2 + i));
-    const k = 1.6 + i * .35, s = .12 + i * .03, ph = i * 1.7;
-    const y = (x) => base + Math.sin(x / W * Math.PI * k + t * s + ph) * amp + Math.sin(x / W * Math.PI * 3.1 - t * s * .7 + i) * amp * .35;
+  // orbs of light, drifting up
+  for (const o of dreamOrbs) {
+    o.y -= o.v * (1 + B * 1.5); if (o.y < -.15) { o.y = 1.15; o.x = Math.random(); }
+    const x = (o.x + Math.sin(t * .15 + o.p) * .02) * W, y = o.y * H, r = o.r * M * (1 + B * .35);
+    const hue = (o.h + t * 10) % 360, g = ox.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `hsla(${hue}, 95%, 70%, .32)`); g.addColorStop(.6, `hsla(${hue}, 95%, 60%, .1)`); g.addColorStop(1, `hsla(${hue}, 95%, 60%, 0)`);
+    ox.fillStyle = g; ox.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  // the silk
+  const N = 8;
+  for (let i = 0; i < N; i++) {
+    const hue = (i * 45 + t * 9) % 360, base = H * (.2 + i * .085), amp = M * (.05 + B * .07 + i * .004), th = M * (.11 + .04 * Math.sin(t * .25 + i));
+    const k = 1.3 + i * .27, sp = .14 + i * .025, ph = i * 1.9;
+    const y = (x) => base + Math.sin(x / W * Math.PI * k + t * sp + ph) * amp + Math.sin(x / W * Math.PI * 2.7 - t * sp * .8 + i) * amp * .4;
     const g = ox.createLinearGradient(0, base - amp - th / 2, 0, base + amp + th / 2);
-    g.addColorStop(0, c + '00'); g.addColorStop(.5, c + '78'); g.addColorStop(1, c + '00');
+    g.addColorStop(0, `hsla(${hue}, 95%, 62%, 0)`); g.addColorStop(.5, `hsla(${hue}, 95%, 62%, .5)`); g.addColorStop(1, `hsla(${(hue + 30) % 360}, 95%, 62%, 0)`);
     ox.fillStyle = g; ox.beginPath();
-    for (let x = 0; x <= W; x += W / 60) ox.lineTo(x, y(x) - th / 2);
-    for (let x = W; x >= 0; x -= W / 60) ox.lineTo(x, y(x) + th / 2);
+    for (let x = 0; x <= W; x += W / 70) ox.lineTo(x, y(x) - th / 2);
+    for (let x = W; x >= 0; x -= W / 70) ox.lineTo(x, y(x) + th / 2);
     ox.closePath(); ox.fill();
-  });
+    ox.strokeStyle = `hsla(${hue}, 100%, 82%, ${(.3 + Hi * .4).toFixed(3)})`; ox.lineWidth = Math.max(1, M / 700);   // the shimmer on its edge
+    ox.beginPath(); for (let x = 0; x <= W; x += W / 70) ox.lineTo(x, y(x) - th / 2); ox.stroke();
+    if (HK > .9 && Math.random() < .5) { const sx = Math.random() * W; dreamSparks.push({ x: sx, y: y(sx) - th / 2, t0: t, h: hue }); }
+  }
+  // sparkles caught on the silk
+  for (let i = dreamSparks.length - 1; i >= 0; i--) {
+    const sp = dreamSparks[i], a = t - sp.t0;
+    if (a > .9) { dreamSparks.splice(i, 1); continue; }
+    const r = M * .012 * (1 - a / .9), al = 1 - a / .9;
+    ox.strokeStyle = `hsla(${sp.h}, 100%, 90%, ${al.toFixed(3)})`; ox.lineWidth = Math.max(1, M / 900);
+    ox.beginPath(); ox.moveTo(sp.x - r, sp.y); ox.lineTo(sp.x + r, sp.y); ox.moveTo(sp.x, sp.y - r); ox.lineTo(sp.x, sp.y + r); ox.stroke();
+  }
   ox.globalCompositeOperation = 'source-over';
 }
 const LOOK = { 0: () => frame(performance.now()), 1: () => frameRender(performance.now()), 2: frameTrip, 3: frameSun, 4: frameChina, 5: frameLonely, 6: frameRevolution, 7: frameDreams };
