@@ -51,13 +51,17 @@
   .link { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 4px; cursor: pointer; }
   .link:hover { text-decoration-color: var(--ink); }
 
-  .songs { list-style: none; margin: -2px 0 22px; padding: 0; font-variant-numeric: tabular-nums; }
-  .songs li { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 9px 10px; margin: 0 -10px; border-radius: 10px; cursor: pointer; font-size: 15px; }
-  .songs li .n, .songs li .d { color: var(--dim); font-size: 13px; }
+  .top { font: 22px/1.3 var(--book); margin: 0 0 26px; font-weight: normal; }
+  .top span { font: 13px var(--ui); color: var(--dim); margin-left: 8px; }
+  .songs { list-style: none; margin: 0 0 26px; padding: 0; font-variant-numeric: tabular-nums; }
+  .songs li { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: center; padding: 11px 10px; margin: 0 -10px; border-radius: 8px; cursor: pointer; font: 17px var(--book); }
+  .songs li + li { border-top: 1px solid rgba(239, 230, 216, .06); }
+  .extras { display: flex; gap: 18px; }
+  .songs li .n, .songs li .d { color: var(--dim); font: 13px var(--ui); }
   .songs li:hover { background: rgba(255, 255, 255, .06); }
-  .songs li.empty { cursor: default; padding-top: 7px; padding-bottom: 7px; }
+  .songs li.empty { cursor: default; }
   .songs li.empty:hover { background: none; }
-  .songs li.empty .t { border-bottom: 1px dashed var(--hair); height: 1px; align-self: center; }
+  .songs li.empty .t { height: 1em; }
   .songs li:not(.empty):active, .songs li.flash { background: var(--ink); color: #15110e; }
   .songs li:active .n, .songs li:active .d, .songs li.flash .n, .songs li.flash .d { color: #15110e; }
   .songs li.playing .t::after { content: ' ♪'; color: var(--warm); }
@@ -452,33 +456,14 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls)
 const released = () => SONGS.filter((s) => s.t <= now()).length;          // how many fridays have come
 const playable = (i) => SONGS[i].t <= now() && !!SONGS[i].src;          // and which of them have a song yet
 
-// what to say first depends on when you're here
-function greeting() {
-  const h = new Date().getHours();
-  if (h < 5) return ['hey.', "you're up late."];
-  if (h < 12) return ['morning.'];
-  if (h < 18) return ['hey.'];
-  return ['hey.'];
-}
-function buildThread(animate) {
+function buildThread() {
   const out = released();
   thread.innerHTML = '';
-  const L = greeting().map((t) => el('p', 'line', t));
-  L.push(el('p', 'line', "i'm making a song every week, for twelve weeks. the album comes out january 1st."));
-  if (out) {
-    let i = out - 1; while (i > 0 && !SONGS[i].src) i--;             // the newest song that's actually here
-    L.push(el('p', 'line', `this week's is called <b>${songName(i)}</b>.`));
-    const acts = el('div', 'line acts');
-    const b = el('button', 'act', `<span class="ring">${PLAY_SVG}</span>play it`); b.onclick = () => play(i);
-    acts.append(b); L.push(acts);
-  } else L.push(el('p', 'line', 'the first one comes friday.'));
-  if (out < SONGS.length) L.push(el('p', 'line', `the next one comes in <span id="next"></span>.`));
-  // all twelve, one at the top: the ones that are out play; the rest wait, empty
-  L.push(el('p', 'line', 'all twelve:'));
+  const L = [el('h1', 'line top', '1st album <span>out jan 1</span>')];
   const ol = el('ol', 'line songs');
   SONGS.forEach((_, i) => {
     const isOut = playable(i);
-    const li = el('li', isOut ? '' : 'empty', `<span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${isOut ? songName(i) : ''}</span><span class="d">${dateOf(i)}</span>`);
+    const li = el('li', isOut ? '' : 'empty', `<span class="n">${i + 1}</span><span class="t">${isOut ? songName(i) : ''}</span><span class="d">${dateOf(i)}</span>`);
     li.dataset.i = i;
     if (isOut) {
       li.tabIndex = 0; li.setAttribute('role', 'button');
@@ -488,41 +473,16 @@ function buildThread(animate) {
     ol.append(li);
   });
   L.push(ol);
-  const cover = el('div', 'line cover');
-  const thumb = el('canvas'); thumb.id = 'coverThumb'; thumb.width = thumb.height = 192; thumb.title = 'the cover'; thumb.onclick = () => openSheet(true);
-  const sign = el('button', 'act ghost', 'sign the album art'); sign.onclick = () => openSheet(true);
-  cover.append(thumb, sign); L.push(cover);
-  L.push(el('p', 'line small', `<button class="link" id="mikoLink">miko</button> says hi.`));
-  L.forEach((x) => thread.append(x));
+  L.push(el('p', 'line small extras', '<button class="link" id="signLink">sign the album art</button><button class="link" id="mikoLink">miko</button>'));
+  L.forEach((x) => { x.classList.add('on'); thread.append(x); });
+  $('signLink').onclick = () => openSheet(true);
   $('mikoLink').onclick = () => peek(true);
   albumChanged(); markPlaying(); tick();
-  reveal(L, animate);
 }
-// the lines arrive one by one, with a little typing in between. tap to have them all at once.
-let revealing = null;
-function reveal(lines, animate) {
-  clearTimeout(revealing);
-  const all = () => { clearTimeout(revealing); thread.querySelector('.typing')?.remove(); lines.forEach((l) => l.classList.add('on')); };
-  if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return all();
-  let k = 0;
-  const dots = el('div', 'typing', '<i></i><i></i><i></i>');
-  const next = () => {
-    while (k < lines.length && lines[k].hidden) k++;
-    if (k >= lines.length) { dots.remove(); try { sessionStorage.setItem('heard', '1'); } catch {} return; }
-    const l = lines[k];
-    l.before(dots);
-    const wait = l.classList.contains('acts') || l.classList.contains('songs') || l.classList.contains('cover') ? 220 : 300 + Math.min(650, l.textContent.length * 11);
-    revealing = setTimeout(() => { dots.remove(); l.classList.add('on'); k++; revealing = setTimeout(next, 260); }, wait);
-  };
-  addEventListener('pointerdown', all, { once: true });
-  next();
-}
-
 function tick() {
   const t = now(), out = released();
-  if (shown >= 0 && out !== shown) buildThread(false);        // a new song arrived while you were here
+  if (shown >= 0 && out !== shown) buildThread();        // a new song arrived while you were here
   shown = out;
-  if ($('next') && out < SONGS.length) $('next').textContent = spelled(SONGS[out].t - t);
   windowTick(t);
 }
 const markPlaying = () => thread.querySelectorAll('.songs li').forEach((li) => li.classList.toggle('playing', +li.dataset.i === playingIdx && !audio.paused));
@@ -2212,8 +2172,7 @@ function loop(t) {
 }
 addEventListener('resize', () => { if (document.body.classList.contains('listening')) sizeViz(); });
 new ResizeObserver(() => { if (document.body.classList.contains('signing')) fitCanvas(); }).observe(sleeve);
-let heard = false; try { heard = sessionStorage.getItem('heard') === '1'; } catch {}
-buildThread(!heard);
+buildThread();
 updateTools();
 setInterval(tick, 1000);
 ping(); setInterval(ping, 20000);
