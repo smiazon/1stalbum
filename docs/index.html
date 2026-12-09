@@ -199,7 +199,6 @@
   .owner .btn { border: 1px solid rgba(255, 255, 255, .2); background: none; border-radius: 8px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
   .msg { font-size: 12.5px; color: var(--soft); min-height: 18px; }
   body.closed #tools .toolbox, body.closed #tools .tray, body.closed #signForm { display: none; }
-  #peek { cursor: grab; touch-action: none; }
   .mikoArt { position: absolute; inset: 0; transform-origin: 62% 40%; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
   .mikoArt img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none;
                  }
@@ -219,8 +218,7 @@
   #peek.happy .happyEye, #peek.happy .blush, #peek.pet .blush { opacity: 1; }
   .pop { position: fixed; z-index: 4; pointer-events: none; image-rendering: pixelated; animation: rise 1.4s ease-out forwards; }
   @keyframes rise { 0% { opacity: 0; transform: translate(-50%, 0) scale(.4); } 15% { opacity: 1; transform: translate(-50%, -10px) scale(1); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), -110px) scale(.9) rotate(var(--rot)); } }
-  #peek { position: fixed; left: 50%; bottom: -2px; width: min(320px, 74vw); aspect-ratio: 900 / 816; z-index: 6; transform: translate(-50%, 105%); transition: transform .6s cubic-bezier(.3, 1.25, .5, 1);
-          cursor: grab; touch-action: none; }
+  #peek { position: fixed; left: 50%; bottom: -2px; width: min(320px, 74vw); aspect-ratio: 900 / 816; z-index: 6; transform: translate(-50%, 105%); transition: transform .6s cubic-bezier(.3, 1.25, .5, 1); }
   body.peeking #peek { transform: translate(-50%, 30%); }
   #peekBye { position: fixed; z-index: 7; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); opacity: 0; pointer-events: none; transition: opacity .4s .3s; font: italic 14px var(--book); color: var(--ink);
               background: rgba(28, 23, 20, .9); border: 1px solid var(--hair); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
@@ -312,7 +310,7 @@
   </div>
 </div>
 
-<div id="peek" role="button" aria-label="pet miko" tabindex="0"><div class="mikoArt" id="mikoArt"><img id="mikoImg" alt="miko, an italian greyhound"></div></div>
+<div id="peek"><div class="mikoArt" id="mikoArt"><img id="mikoImg" alt="miko, an italian greyhound"></div></div>
 <button id="peekBye">bye miko</button>
 
 <audio id="audio" preload="none"></audio>
@@ -973,32 +971,6 @@ function peek(on) {
 }
 $('peekBye').onclick = () => peek(false);
 const rand = (a, b) => a + Math.random() * (b - a);
-function popAt(x, y, ids, n, spread) {
-  for (let i = 0; i < n; i++) {
-    const img = document.createElement('img'); img.src = STICKER_ART[ids[i % ids.length]].toDataURL(); img.className = 'pop';
-    Object.assign(img.style, { width: (20 + Math.random() * 22) + 'px', left: (x + rand(-spread, spread)) + 'px', top: (y + rand(-spread * .5, spread * .5)) + 'px', animationDelay: (i * .05) + 's' });
-    img.style.setProperty('--dx', rand(-50, 50) + 'px'); img.style.setProperty('--rot', rand(-30, 30) + 'deg');
-    document.body.append(img); setTimeout(() => img.remove(), 2200);
-  }
-}
-let petAt = 0, stroke = 0, lastP = null;
-function pet() {
-  const t = performance.now(); if (t - petAt < 600) return; petAt = t;
-  mbox.classList.remove('happy'); void mbox.offsetWidth; mbox.classList.add('happy');
-  clearTimeout(pet.t); pet.t = setTimeout(() => mbox.classList.remove('happy'), 1600);
-  const r = mbox.getBoundingClientRect(), top = Math.max(r.top + r.height * .25, 40);
-  popAt(r.left + r.width * .12, top, ['heart', 'heart', 'sparkle'], 6, 30);
-  popAt(r.left + r.width * .9, top, ['heart', 'star', 'sparkle'], 6, 30);
-}
-mbox.addEventListener('pointerdown', (e) => { pet(); lastP = [e.clientX, e.clientY]; });
-mbox.addEventListener('pointermove', (e) => {
-  if (lastP) stroke += Math.hypot(e.clientX - lastP[0], e.clientY - lastP[1]);
-  lastP = [e.clientX, e.clientY];
-  mbox.classList.add('pet'); clearTimeout(mbox.t_); mbox.t_ = setTimeout(() => mbox.classList.remove('pet'), 700);
-  if (stroke > 170) { stroke = 0; popAt(e.clientX, e.clientY - 10, ['heart'], 1, 6); }
-});
-mbox.addEventListener('pointerleave', () => { lastP = null; });
-mbox.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') pet(); });
 
 addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT') return;
