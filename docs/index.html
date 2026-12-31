@@ -234,6 +234,7 @@
   @keyframes rise { 0% { opacity: 0; transform: translate(-50%, 0) scale(.4); } 15% { opacity: 1; transform: translate(-50%, -10px) scale(1); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), -110px) scale(.9) rotate(var(--rot)); } }
   #peek { position: fixed; left: 50%; bottom: -2px; width: min(320px, 74vw); aspect-ratio: 900 / 816; z-index: 6; transform: translate(-50%, 105%); transition: transform .6s cubic-bezier(.3, 1.25, .5, 1); }
   body.peeking #peek { transform: translate(-50%, 30%); }
+  body:not(.peeking) #peek { visibility: hidden; transition: transform .6s cubic-bezier(.3, 1.25, .5, 1), visibility 0s linear .6s; }
   body.has-song #peek { bottom: 66px; clip-path: inset(-20% -20% 0 -20%); z-index: 4; } body.has-song #peekBye { bottom: 90px; }
   #peekBye { position: fixed; z-index: 7; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); opacity: 0; pointer-events: none; transition: opacity .4s .3s; font: italic 14px var(--book); color: var(--ink);
               background: rgba(28, 23, 20, .9); border: 1px solid var(--hair); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
