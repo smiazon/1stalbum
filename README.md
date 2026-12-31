@@ -46,7 +46,7 @@ Open `https://smiazon.github.io/1stalbum/#admin=<owner key>`:
 
 - One signature per email or phone per day (New York time), and at most 3 per network per day.
 - Slurs and hate terms are refused (`private.is_blocked` in `supabase.sql`).
-- Signing closes on Jan 1 2027 for guests (`private.settings.closes_at`).
+- Signing closed on Dec 31 2026, the day the album came out (`SIGNING.closes` on the page, `private.settings.closes_at` in the database).
 - Emails and phones are never shown on the page; only the owner key can read them.
 
 ## Preview locally

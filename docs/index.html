@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0b0a">
-<title>1st album</title>
+<title>1st album - Mark D'Angelo</title>
 <meta name="description" content="album out now. 12 songs.">
 <meta property="og:type" content="music.album">
-<meta property="og:title" content="1st album">
+<meta property="og:title" content="1st album - Mark D'Angelo">
 <meta property="og:description" content="album out now. 12 songs.">
 <meta property="og:url" content="https://smiazon.github.io/1stalbum/">
 <meta property="og:image" content="https://smiazon.github.io/1stalbum/img/cover.jpg">
@@ -158,6 +158,7 @@
   }
   .sleeve.tx { cursor: text; }
   .sleeve.st { cursor: copy; }
+  body.closed .sleeve { cursor: default; }
   .emboss { position: absolute; pointer-events: none; color: #f1efe8; letter-spacing: .02em; text-shadow: -1px -1px 0 rgba(0,0,0,.13), 1px 1px 0 rgba(255,255,255,.95); font-family: var(--book); }
   .emboss.title { right: 7cqw; bottom: 9cqw; font-style: italic; font-size: 3.6cqw; transform: rotate(-4deg); }
   .emboss.serial { left: 6cqw; bottom: 6cqw; font: 2.6cqw 'Courier New', monospace; }
@@ -264,7 +265,7 @@
     <img src="img/cover.jpg" width="1492" height="1492" alt="the 1st album cover: a red heart in a blur of bright paint">
     <div>
       <h1>1st album</h1>
-      <p class="now">album out now</p>
+      <p class="now">Mark D'Angelo</p>
       <p class="meta" id="meta"></p>
       <div class="btns"><button id="playAll"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .6.7 1 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2C3.7.8 3 1.2 3 1.8z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg><span id="playAllText">Play</span></button><button id="shuffle"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h2.500c3.500 0 4.500 8 8 8H15M1 12h2.500c1.300 0 2.200-1.100 2.900-2.500M8.600 6.500C9.300 5.100 10.200 4 11.500 4H15M12.800 1.800 15 4l-2.200 2.200M12.800 9.800 15 12l-2.200 2.200"/></svg>Shuffle</button></div>
     </div>
@@ -279,7 +280,7 @@
 </main>
 
 <div id="player" role="region" aria-label="player">
-  <button class="what" id="pOpen" aria-label="open the visuals"><img src="img/cover-small.jpg" alt=""><span><b id="nowTitle"></b><small>1st album</small></span></button>
+  <button class="what" id="pOpen" aria-label="open the visuals"><img src="img/cover-small.jpg" alt=""><span><b id="nowTitle"></b><small>Mark D'Angelo</small></span></button>
   <div class="mids">
     <div class="keys"><button class="key" id="pPrev" aria-label="previous song"><svg style="transform:scaleX(-1)" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.2v9.6c0 .5.5.8.9.5L8 9.2v3.6c0 .5.5.8.9.5l6.2-4.7a.7.7 0 0 0 0-1.2L8.900 2.700c-.4-.3-.9 0-.9.5v3.600L1.900 2.700C1.500 2.400 1 2.700 1 3.200z" fill="currentColor"/></svg></button><button class="key" id="nowPlay" aria-label="play"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .6.7 1 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2C3.7.8 3 1.2 3 1.8z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg></button><button class="key" id="pNext" aria-label="next song"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.2v9.6c0 .5.5.8.9.5L8 9.2v3.6c0 .5.5.8.9.5l6.2-4.7a.7.7 0 0 0 0-1.2L8.900 2.700c-.4-.3-.9 0-.9.5v3.600L1.900 2.700C1.500 2.400 1 2.700 1 3.200z" fill="currentColor"/></svg></button></div>
     <div class="prog"><span id="nowTime">0:00</span><div class="seek" aria-label="song position"><i></i></div><span id="nowLen"></span></div>
@@ -378,7 +379,7 @@ const SONGS = [
   { src: 'tracks/08.mp3?v=2', secs: 321, look: 'revolution', title: 'REVOLUTION' },
   { src: 'tracks/09.mp3', secs: 189, look: 'cover', title: 'hey u' },
   { src: 'tracks/10.mp3', secs: 210, look: 'cover', title: 'Sun Girl' },
-  { src: 'tracks/11.mp3', secs: 137, look: 'cover', title: 'Beauty Morning' },
+  { src: 'tracks/11.mp3?v=2', secs: 137, look: 'cover', title: 'Beauty Morning' },
   { src: 'tracks/12.mp3', secs: 216, look: 'cover', title: 'i am god' },
 ];
 
@@ -388,7 +389,7 @@ const BACKEND = {
   url: 'https://ggkfxynpjounkruwnlse.supabase.co',
   key: 'sb_publishable_rn4Jpr_0aCQHAX7_dUQbnQ_R7-RYZiW',
 };
-const SIGNING = { opens: '2026-10-09T00:00:00-04:00', closes: '2027-01-01T00:00:00-05:00' };   // keep in step with supabase.sql
+const SIGNING = { opens: '2026-10-09T00:00:00-04:00', closes: '2026-12-31T16:00:00-05:00' };   // closed the day the album came out
 
 const $ = (id) => document.getElementById(id);
 const online = () => !!(BACKEND.url && BACKEND.key);
@@ -475,7 +476,7 @@ SONGS.forEach((s, i) => {
   b.onclick = () => { if (i === playingIdx) togglePlay(); else { order = inOrder(); play(i); } };
   li.append(b); $('songs').append(li);
 });
-$('meta').textContent = RELEASED;
+$('meta').textContent = `album out now · ${RELEASED}`;
 $('sum').textContent = `${SONGS.length} songs, ${Math.round(SONGS.reduce((a, s) => a + s.secs, 0) / 60)} minutes`;
 $('signLink').onclick = () => openSheet(true);
 $('mikoLink').onclick = () => peek(true);
@@ -497,7 +498,7 @@ function play(i) {
   $('lTitle').textContent = $('nowTitle').textContent = s.title;
   audio.play().catch(() => {});
   document.body.classList.add('has-song');
-  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, album: '1st album', artwork: [{ src: new URL('img/cover.jpg', location.href).href, sizes: '1492x1492', type: 'image/jpeg' }] });
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: "Mark D'Angelo", album: '1st album', artwork: [{ src: new URL('img/cover.jpg', location.href).href, sizes: '1492x1492', type: 'image/jpeg' }] });
   if (document.body.classList.contains('listening')) listen(true);           // the visuals follow along
   markPlaying();
 }
