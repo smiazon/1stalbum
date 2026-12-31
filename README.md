@@ -2,8 +2,8 @@
 
 The album, out now: twelve songs, one page, laid out like an album in a music app. The cover, play and shuffle,
 the tracklist, a player along the bottom. One song runs into the next. "visuals" opens the song full screen;
-they wander over the cover art. Each song's first visuals are kept but hidden: set
-`FIRST_LOOKS = true` in `docs/index.html` to bring them back.
+SIMULATION, WHERE DOES LIFE GO? and BABY MONKEY have their own visuals, the rest wander over the cover art.
+Every song's first visuals are kept: add one to `SHOWN` in `docs/index.html` to bring it back.
 Songs play straight from the mp3; the visuals read a spectrum computed from the same file.
 
 - `docs/img/cover.jpg` (and `cover-small.jpg`): the official album art.

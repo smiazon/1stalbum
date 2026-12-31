@@ -430,9 +430,10 @@ const PLAY_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const clock = (sec) => isFinite(sec) ? `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}` : '–:––';
 const songName = (i) => SONGS[i].title;
-// Every song has the cover visuals for now. Each song's first look is still here: set this to true to bring them back.
-const FIRST_LOOKS = false;
-const lookOf = (i) => FIRST_LOOKS ? SONGS[i]?.look : 'cover';
+// These songs show their own visuals; the rest have the cover for now. Every song's first look is still here:
+// add its name (the look in SONGS) to bring it back.
+const SHOWN = ['render', 'trip', 'sun'];
+const lookOf = (i) => SHOWN.includes(SONGS[i]?.look) ? SONGS[i].look : 'cover';
 
 SONGS.forEach((s, i) => {
   const li = el('li'), b = el('button', '', `<span class="n"><b>${i + 1}</b>${PLAY_SVG}<span class="bars"><i></i><i></i><i></i></span></span><span class="t">${s.title}</span><span class="d">${clock(s.secs)}</span>`);
