@@ -1,18 +1,13 @@
 # 1stalbum
 
-new music every friday. one song a week for 12 weeks, album out jan 1st.
-
-The page is a message, late at night: no interface, just lines arriving one at a time, as if someone is
-typing to you. A greeting that knows what time it is where you are, what the project is, this week's song
-("play it"), how many others are listening right now, the countdown, the songs before it, the cover everyone
-signs (a live thumbnail; tap to sign with paint, words and stickers), and "miko says hi" (she peeks up
-from the bottom; her eyes follow you, and she likes being petted).
-
-Play takes the whole screen with a small bar (play/pause, time, a draggable line, back). Songs one and two
-keep their original visuals (the angel, the render); the rest get a warm light breathing with the song.
+The album, out now: twelve songs, one page, laid out like an album in a music app. The cover, play and shuffle,
+the tracklist, a player along the bottom. One song runs into the next. "visuals" opens the song full screen;
+every song has its own look (`LOOK` in `docs/index.html`), and the last four wander over the cover art.
 Songs play straight from the mp3; the visuals read a spectrum computed from the same file.
 
-- `docs/img/miko.png` + `miko.json`: Miko cut out from our photo, with eye positions.
+- `docs/img/cover.jpg` (and `cover-small.jpg`): the official album art.
+- `docs/tracks/01.mp3` to `12.mp3`: in album order. The order, titles and lengths are the `SONGS` list.
+- `docs/img/miko.png` + `miko.json`: Miko cut out from our photo.
 - `docs/stickers.js`: the 32 pixel stickers. Their ids must match `sticker_ids` in `supabase.sql`.
 
 - **Site:** GitHub Pages, published from the `docs/` folder on `main` (Settings → Pages → Deploy from a branch).
@@ -29,14 +24,10 @@ Songs play straight from the mp3; the visuals read a spectrum computed from the 
 
 Until step 4 is done, the page works but signing says "the guestbook opens soon."
 
-## Each Friday
+## Swapping a song
 
-The twelve release times are the `SONGS` list at the top of the script in `docs/index.html`
-(midnight Eastern, Oct 16 2026 to Jan 1 2027). When a song is finished:
-
-1. Put the mp3 in `docs/tracks/` (e.g. `docs/tracks/01.mp3`).
-2. Set that week's `src` and `title`, e.g. `{ at: '2026-10-16T00:00:00-04:00', src: 'tracks/01.mp3', title: 'im so inlove' }`.
-3. Commit and push before midnight. Its number turns into a play link at exactly its Friday.
+Replace the mp3 in `docs/tracks/`, then in `SONGS` update its `secs` and bump the `?v=` on its `src`, so browsers
+don't keep playing the old file.
 
 ## Owner mode
 

@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0b0a">
 <title>1st album</title>
-<meta name="description" content="one song a week for 12 weeks. album out jan 1st.">
+<meta name="description" content="album out now. 12 songs.">
+<meta property="og:type" content="music.album">
+<meta property="og:title" content="1st album">
+<meta property="og:description" content="album out now. 12 songs.">
+<meta property="og:url" content="https://smiazon.github.io/1stalbum/">
+<meta property="og:image" content="https://smiazon.github.io/1stalbum/img/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/cover-small.jpg">
+<link rel="apple-touch-icon" href="img/cover-small.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&family=Caveat:wght@600&family=Reenie+Beanie&family=Rock+Salt&family=Homemade+Apple&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
@@ -15,65 +23,59 @@
     --book: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Literata', Georgia, serif;
     --ui: ui-sans-serif, -apple-system, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --bg: #0d0b0a; --ink: #efe6d8; --soft: rgba(239, 230, 216, .7); --dim: rgba(239, 230, 216, .4); --hair: rgba(239, 230, 216, .14);
-    --warm: #f2b46b;
+    --warm: #f2b46b; --accent: #f0503a;
     --rainbow: #ffb3c6, #ffd6a5, #fdffb6, #caffbf, #9bf6ff, #a0c4ff, #bdb2ff, #ffc6ff, #ffb3c6;
   }
   * { box-sizing: border-box; }
   html { background: var(--bg); }
-  body { margin: 0; min-height: 100dvh; background: radial-gradient(120% 70% at 50% 0%, #1a1412, var(--bg) 60%) fixed; color: var(--ink);
+  body { margin: 0; isolation: isolate; min-height: 100dvh; background: radial-gradient(120% 70% at 50% 0%, #1a1412, var(--bg) 60%) fixed; color: var(--ink);
          font: 15px/1.45 var(--ui); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
   button { font: inherit; color: inherit; touch-action: manipulation; }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
   body.listening, body.signing { overflow: hidden; }
 
-  /* ---------------- the conversation ---------------- */
-  #chat { max-width: 34rem; margin: 0 auto; padding: max(14vh, 64px) 24px 140px; }
-  .line { font: 20px/1.5 var(--book); margin: 0 0 16px; letter-spacing: -.005em; opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .6s ease; }
-  .line.on { opacity: 1; transform: none; }
-  .line b { font-weight: normal; font-style: italic; color: #fff; }
-  .line.small { font-size: 16px; color: var(--soft); }
-  .line[hidden] { display: none; }
-  .typing { display: inline-flex; gap: 5px; margin: 2px 0 18px; padding: 10px 0; }
-  .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); animation: dot 1s ease-in-out infinite; }
-  .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
-  @keyframes dot { 40% { transform: translateY(-4px); background: var(--soft); } }
-  .acts { display: flex; gap: 10px; flex-wrap: wrap; margin: -4px 0 22px; }
-  .act { display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; padding: 11px 20px 11px 12px; background: var(--ink); color: #15110e; font-weight: 600; font-size: 15px; cursor: pointer;
-         box-shadow: 0 0 0 0 rgba(242, 180, 107, .4); transition: transform .15s; }
-  .act:hover { transform: translateY(-1px); }
-  .act:active { transform: scale(.97); }
-  .act.ghost { background: none; color: var(--ink); border: 1px solid var(--hair); padding: 10px 18px; font-weight: 500; }
-  /* play: a soft pastel rainbow ring, slowly turning */
-  .ring { position: relative; isolation: isolate; width: 28px; height: 28px; flex: none; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; }
-  .ring::before { content: ''; position: absolute; inset: -2px; border-radius: 50%; z-index: -1; background: conic-gradient(from var(--a), var(--rainbow)); animation: spin 7s linear infinite; }
-  .ring svg { width: 10px; height: 10px; margin-left: 2px; }
-  @keyframes spin { to { --a: 360deg; } }
   .link { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 4px; cursor: pointer; }
   .link:hover { text-decoration-color: var(--ink); }
+  @keyframes spin { to { --a: 360deg; } }
 
-  .top { font: 22px/1.3 var(--book); margin: 0 0 14px; font-weight: normal; }
-  .intro { font: 16px/1.5 var(--book); color: var(--soft); margin: 0 0 4px; }
-  .intro + .songs { margin-top: 26px; }
-  .intro .link { color: var(--ink); font-style: italic; }
-  .top span { font: 13px var(--ui); color: var(--dim); margin-left: 8px; }
-  .songs { list-style: none; margin: 0 0 26px; padding: 0; font-variant-numeric: tabular-nums; }
-  .songs li { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: center; padding: 11px 10px; margin: 0 -10px; border-radius: 8px; cursor: pointer; font: 17px var(--book); }
-  .songs li + li { border-top: 1px solid rgba(239, 230, 216, .06); }
-  .album { margin: 0 0 14px; }
-  .album canvas { display: block; width: min(240px, 62vw); aspect-ratio: 1; height: auto; border-radius: 2px; background: #f5f3ed; box-shadow: 0 14px 40px -16px rgba(0, 0, 0, .9); cursor: pointer; }
-  .extras { display: flex; gap: 18px; }
-  .songs li .n, .songs li .d { color: var(--dim); font: 13px var(--ui); }
-  .songs li:hover { background: rgba(255, 255, 255, .06); }
-  .songs li.empty { cursor: default; }
-  .songs li.empty:hover { background: none; }
-  .songs li.empty .t { height: 1em; }
-  .songs li:not(.empty):active, .songs li.flash { background: var(--ink); color: #15110e; }
-  .songs li:active .n, .songs li:active .d, .songs li.flash .n, .songs li.flash .d { color: #15110e; }
-  .songs li.playing .t::after { content: ' ♪'; color: var(--warm); }
+  /* ---------------- the album ---------------- */
+  .glow { position: absolute; inset: 0 0 auto; height: 620px; overflow: hidden; z-index: -1; pointer-events: none;
+          -webkit-mask: linear-gradient(#000 20%, transparent); mask: linear-gradient(#000 20%, transparent); }
+  .glow i { position: absolute; inset: -80px; background: url(img/cover-small.jpg) center / 150% auto; filter: blur(70px) saturate(1.15); opacity: .42; }
+  #album { max-width: 960px; margin: 0 auto; padding: 56px 32px 150px; }
+  .hero { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 36px; align-items: end; margin-bottom: 34px; }
+  .hero img { width: 100%; height: auto; aspect-ratio: 1; display: block; border-radius: 8px; background: #000; box-shadow: 0 18px 50px -12px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .08); }
+  .hero h1 { font-size: 38px; line-height: 1.12; font-weight: 700; letter-spacing: -.02em; margin: 0 0 4px; color: #fff; }
+  .hero .now { font-size: 20px; line-height: 1.3; margin: 0 0 8px; color: #ff7d66; }
+  .hero .meta { margin: 0 0 24px; font-size: 13px; color: var(--soft); }
+  .btns { display: flex; gap: 12px; }
+  .btns button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 124px; height: 40px; padding: 0 20px; border: 0; border-radius: 9px; background: rgba(255, 255, 255, .13); color: #fff; font-weight: 600; font-size: 15px; cursor: pointer; }
+  .btns button:first-child { background: var(--accent); }
+  .btns button:hover { filter: brightness(1.12); }
+  .btns button:active { transform: scale(.98); }
+  .btns svg { width: 14px; height: 14px; }
 
-  .cover { display: flex; align-items: center; gap: 16px; margin: -2px 0 24px; }
-  .cover canvas { width: 76px; height: 76px; border-radius: 3px; box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .8); cursor: pointer; transform: rotate(-2deg); background: #f5f3ed; }
-  .foot { margin: 34px 0 0; font-size: 12px; color: var(--dim); display: flex; gap: 14px; flex-wrap: wrap; }
+  .songs { list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums; }
+  .songs button { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; min-height: 48px; padding: 8px 12px; border: 0; border-radius: 7px; background: none; text-align: left; font-size: 15px; cursor: pointer; }
+  .songs li + li { border-top: 1px solid rgba(255, 255, 255, .07); }
+  .songs button:hover, .songs li.current button { background: rgba(255, 255, 255, .08); }
+  .songs .n, .songs .d { color: var(--soft); font-size: 14px; }
+  .songs .n { text-align: center; position: relative; }
+  .songs .n svg { display: none; width: 12px; height: 12px; color: var(--accent); vertical-align: -1px; }
+  .songs .t { color: #fff; }
+  .bars { display: none; gap: 2px; align-items: end; justify-content: center; height: 14px; }
+  .bars i { width: 3px; height: 100%; border-radius: 1px; background: var(--accent); transform-origin: 50% 100%; transform: scaleY(.25); }
+  .playing .bars i { animation: eq .9s ease-in-out infinite alternate; }
+  .playing .bars i:nth-child(2) { animation-duration: .65s; } .playing .bars i:nth-child(3) { animation-duration: .8s; animation-delay: -.3s; }
+  @keyframes eq { to { transform: scaleY(1); } }
+  .current .n b { display: none; } .current .bars { display: flex; }
+  .songs .n b { font-weight: normal; }
+  @media (hover: hover) { li:not(.current) button:hover .n b { display: none; } li:not(.current) button:hover .n svg { display: inline; } }
+
+  .after { margin: 26px 12px 0; font-size: 13px; line-height: 1.5; color: var(--soft); }
+  .after p { margin: 0 0 18px; }
+  .thanks { font-size: 12px; }
+  .foot { font-size: 12px; color: var(--soft); display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
   #credits { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(0, 0, 0, .7); padding: 16px; }
   #credits[hidden] { display: none; }
   #devDot { background: none; border: 0; padding: 0 4px; margin-left: auto; color: rgba(239, 230, 216, .22); font-size: 12px; cursor: pointer; }
@@ -89,13 +91,25 @@
   #credits li { margin: 0 0 7px; }
   #credits a { color: var(--ink); }
 
-  /* the song you left playing, waiting at the bottom */
-  #now { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translate(-50%, 140%); z-index: 5; transition: transform .45s cubic-bezier(.3, 1.3, .5, 1);
-         display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 16px; border-radius: 999px; background: rgba(28, 23, 20, .92); border: 1px solid var(--hair);
-         -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); max-width: calc(100vw - 24px); font-size: 13.5px; cursor: pointer; }
-  body.has-song:not(.listening):not(.signing) #now { transform: translate(-50%, 0); }
-  #now .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
-  #now .time { color: var(--soft); font-variant-numeric: tabular-nums; font-size: 12px; }
+  /* the player, along the bottom while something is on */
+  #player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; transform: translateY(110%); visibility: hidden; transition: transform .35s ease, visibility 0s linear .35s;
+            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: center; padding: 10px 20px max(10px, env(safe-area-inset-bottom));
+            background: rgba(30, 27, 26, .88); border-top: 1px solid rgba(255, 255, 255, .09); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); }
+  body.has-song:not(.listening):not(.signing) #player { transform: none; visibility: visible; transition: transform .35s ease; }
+  .what { display: flex; align-items: center; gap: 12px; min-width: 0; border: 0; padding: 0; background: none; text-align: left; cursor: pointer; }
+  .what img { width: 46px; height: 46px; border-radius: 5px; flex: none; }
+  .what span { min-width: 0; }
+  .what b, .what small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .what b { font-size: 14px; font-weight: 600; color: #fff; } .what small { font-size: 12.5px; color: var(--soft); }
+  .mids { display: grid; gap: 4px; justify-items: center; }
+  .keys { display: flex; align-items: center; gap: 18px; }
+  .key { width: 36px; height: 36px; padding: 0; border: 0; background: none; color: #fff; display: grid; place-items: center; cursor: pointer; border-radius: 50%; }
+  .key:hover { background: rgba(255, 255, 255, .1); }
+  .key svg { width: 18px; height: 18px; } #nowPlay svg { width: 22px; height: 22px; }
+  .key .i-pause, #playAll .i-pause { display: none; } .key.on .i-play, #playAll.on .i-play { display: none; } .key.on .i-pause, #playAll.on .i-pause { display: block; }
+  .prog { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 8px; align-items: center; width: 100%; font-size: 11px; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .prog span:first-child { text-align: right; }
+  #pViz { justify-self: end; }
 
   /* ---------------- listening: the whole screen is the song ---------------- */
   #listen { position: fixed; inset: 0; z-index: 10; background: #000; opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s linear .8s; }
@@ -104,7 +118,7 @@
   #tripGL { display: none !important; }
   body.gl-song #tripGL { display: block !important; }
   body.gl-song #listen canvas:not(#tripGL) { display: none; }
-  .bar { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(520px, calc(100vw - 24px)); z-index: 2;
+  #listen .bar { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(520px, calc(100vw - 24px)); z-index: 2;
          display: flex; align-items: center; gap: 12px; padding: 9px 10px 9px 12px; border-radius: 999px; background: rgba(10, 9, 9, .55); border: 1px solid rgba(255, 255, 255, .08);
          -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: opacity .5s; }
   #listen.sleepy .bar { opacity: 0; }
@@ -220,26 +234,57 @@
   @keyframes rise { 0% { opacity: 0; transform: translate(-50%, 0) scale(.4); } 15% { opacity: 1; transform: translate(-50%, -10px) scale(1); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), -110px) scale(.9) rotate(var(--rot)); } }
   #peek { position: fixed; left: 50%; bottom: -2px; width: min(320px, 74vw); aspect-ratio: 900 / 816; z-index: 6; transform: translate(-50%, 105%); transition: transform .6s cubic-bezier(.3, 1.25, .5, 1); }
   body.peeking #peek { transform: translate(-50%, 30%); }
+  body.has-song #peek { bottom: 66px; clip-path: inset(-20% -20% 0 -20%); z-index: 4; } body.has-song #peekBye { bottom: 90px; }
   #peekBye { position: fixed; z-index: 7; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); opacity: 0; pointer-events: none; transition: opacity .4s .3s; font: italic 14px var(--book); color: var(--ink);
               background: rgba(28, 23, 20, .9); border: 1px solid var(--hair); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
   body.peeking #peekBye { opacity: 1; pointer-events: auto; }
 
   @media (max-width: 600px) {
-    .line { font-size: 18.5px; } #chat { padding-top: max(10vh, 56px); }
+    #album { padding: 28px 16px 140px; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; justify-items: center; text-align: center; margin-bottom: 22px; }
+    .hero img { width: min(270px, 70vw); }
+    .hero > div { width: 100%; } .hero h1 { font-size: 26px; } .hero .now { font-size: 18px; } .hero .meta { margin-bottom: 18px; }
+    .btns button { flex: 1; height: 46px; }
+    .songs button { padding: 8px 4px; gap: 10px; }
+    .after { margin-left: 4px; margin-right: 4px; }
+    #player { grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
+    #pViz { order: 1; } .mids { order: 2; } .keys { gap: 2px; } #pPrev, .prog span, #lPrev { display: none; } .key { width: 40px; height: 40px; }
+    .prog { position: absolute; left: 0; right: 0; top: -7px; display: block; }
+    .bar #lTime { font-size: 11px; }
     #peek { width: min(460px, 100vw); } body.peeking #peek { transform: translate(-50%, 18%); }
   }
-  @media (prefers-reduced-motion: reduce) { .line { transition: none; } .ring::before, .pp::before, .typing i { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .pp::before, .bars i { animation: none !important; } }
 </style>
 </head>
 <body>
-<main id="chat" aria-live="polite">
-  <div id="thread"></div>
-  <p class="foot"><span id="sigCount"></span><span id="week"></span><button id="devDot" aria-label="dev">✦</button></p>
+<div class="glow" aria-hidden="true"><i></i></div>
+<main id="album">
+  <header class="hero">
+    <img src="img/cover.jpg" width="1492" height="1492" alt="the 1st album cover: a red heart in a blur of bright paint">
+    <div>
+      <h1>1st album</h1>
+      <p class="now">album out now</p>
+      <p class="meta" id="meta"></p>
+      <div class="btns"><button id="playAll"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .6.7 1 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2C3.7.8 3 1.2 3 1.8z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg><span id="playAllText">Play</span></button><button id="shuffle"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h2.500c3.500 0 4.500 8 8 8H15M1 12h2.500c1.300 0 2.200-1.100 2.900-2.500M8.600 6.500C9.300 5.100 10.200 4 11.500 4H15M12.800 1.800 15 4l-2.200 2.200M12.800 9.800 15 12l-2.200 2.200"/></svg>Shuffle</button></div>
+    </div>
+  </header>
+  <ol class="songs" id="songs"></ol>
+  <footer class="after">
+    <p id="sum"></p>
+    <p class="thanks">thanks to everyone who's signed the album, you're a part of this project forever</p>
+    <div class="foot"><button class="link" id="signLink">see the signatures</button><span id="sigCount"></span><button class="link" id="mikoLink">miko</button><button id="devDot" aria-label="dev">✦</button></div>
+  </footer>
   <div id="devBox" hidden><form class="box" id="devForm"><input class="field" id="devCode" inputmode="numeric" autocomplete="off" placeholder="code" maxlength="12" aria-label="code"><button class="chip" type="submit">enter</button><button class="chip" type="button" id="devClose">close</button><p class="small" id="devMsg"></p></form></div>
 </main>
 
-<button id="now" aria-label="back to the song"><span class="t" id="nowTitle"></span><span class="time" id="nowTime"></span>
-  <span class="pp sm" id="nowPlay" role="button" aria-label="pause"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .6.7 1 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2C3.7.8 3 1.2 3 1.8z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg></span></button>
+<div id="player" role="region" aria-label="player">
+  <button class="what" id="pOpen" aria-label="open the visuals"><img src="img/cover-small.jpg" alt=""><span><b id="nowTitle"></b><small>1st album</small></span></button>
+  <div class="mids">
+    <div class="keys"><button class="key" id="pPrev" aria-label="previous song"><svg style="transform:scaleX(-1)" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.2v9.6c0 .5.5.8.9.5L8 9.2v3.6c0 .5.5.8.9.5l6.2-4.7a.7.7 0 0 0 0-1.2L8.900 2.700c-.4-.3-.9 0-.9.5v3.600L1.900 2.700C1.500 2.400 1 2.700 1 3.200z" fill="currentColor"/></svg></button><button class="key" id="nowPlay" aria-label="play"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .6.7 1 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2C3.7.8 3 1.2 3 1.8z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg></button><button class="key" id="pNext" aria-label="next song"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.2v9.6c0 .5.5.8.9.5L8 9.2v3.6c0 .5.5.8.9.5l6.2-4.7a.7.7 0 0 0 0-1.2L8.900 2.700c-.4-.3-.9 0-.9.5v3.600L1.900 2.700C1.500 2.400 1 2.700 1 3.200z" fill="currentColor"/></svg></button></div>
+    <div class="prog"><span id="nowTime">0:00</span><div class="seek" aria-label="song position"><i></i></div><span id="nowLen"></span></div>
+  </div>
+  <button class="chip" id="pViz">visuals</button>
+</div>
 
 <div id="listen" aria-hidden="true">
   <p id="clipCredit"></p>
@@ -247,11 +292,12 @@
     <button class="pp" id="lPlay" aria-label="pause"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .6.7 1 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2C3.7.8 3 1.2 3 1.8z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg></button>
     <div class="mid"><span class="title" id="lTitle"></span><div class="seek" id="lSeek" aria-label="song position"><i></i></div></div>
     <span class="time" id="lTime"></span>
+    <button class="key" id="lPrev" aria-label="previous song"><svg style="transform:scaleX(-1)" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.2v9.6c0 .5.5.8.9.5L8 9.2v3.6c0 .5.5.8.9.5l6.2-4.7a.7.7 0 0 0 0-1.2L8.900 2.700c-.4-.3-.9 0-.9.5v3.600L1.900 2.700C1.500 2.400 1 2.700 1 3.200z" fill="currentColor"/></svg></button><button class="key" id="lNext" aria-label="next song"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.2v9.6c0 .5.5.8.9.5L8 9.2v3.6c0 .5.5.8.9.5l6.2-4.7a.7.7 0 0 0 0-1.2L8.900 2.700c-.4-.3-.9 0-.9.5v3.600L1.900 2.700C1.500 2.400 1 2.700 1 3.200z" fill="currentColor"/></svg></button>
     <button class="chip" id="back">back</button>
   </div>
 </div>
 
-<div id="sheet" aria-label="sign the album art">
+<div id="sheet" aria-label="the signatures">
   <div class="sheetIn">
     <div class="sheetHead"><span></span><button class="chip" id="done">done</button></div>
     <div class="sleeve" id="sleeve">
@@ -316,31 +362,24 @@
 <audio id="audio" preload="none"></audio>
 <script src="stickers.js"></script>
 <script type="module">
-/* ---------------- the twelve fridays ---------------- */
-// One song a week, made that week. Each drops at midnight Eastern on its Friday.
-// When a song is finished, put the mp3 in docs/tracks/ and set its src (and its title).
+/* ---------------- the album ---------------- */
+// In album order. secs is the length of the file; look is the song's visuals (see LOOK).
+// The ?v= is there so a replaced file isn't served from a browser's cache: bump it when you swap an mp3.
+const RELEASED = 'December 31, 2026';
 const SONGS = [
-  { at: '2026-10-16T00:00:00-04:00', src: 'tracks/01.mp3', title: 'IM SO INLOVE' },
-  { at: '2026-10-23T00:00:00-04:00', src: 'tracks/02.mp3', title: 'SIMULATION', viz: 'render' },
-  { at: '2026-10-30T00:00:00-04:00', src: 'tracks/03.mp3', title: 'WHERE DOES LIFE GO? Ft - Juan Duran' },
-  { at: '2026-11-05T20:30:00-05:00', date: '2026-11-06T00:00:00-05:00', src: 'tracks/04.mp3', title: 'BABY MONKEY' },
-  { at: '2026-11-13T00:00:00-05:00', src: 'tracks/05.mp3', title: 'CHINA' },
-  { at: '2026-11-20T00:00:00-05:00', src: 'tracks/06.mp3', title: 'IM SO LONELY' },
-  { at: '2026-11-27T00:00:00-05:00', src: 'tracks/07.mp3', title: 'REVOLUTION' },
-  { at: '2026-12-04T00:00:00-05:00', src: 'tracks/08.mp3', title: 'DREAMS TO REMEMBER' },
-  { at: '2026-12-11T00:00:00-05:00', src: null, title: null },
-  { at: '2026-12-18T00:00:00-05:00', src: null, title: null },
-  { at: '2026-12-25T00:00:00-05:00', src: null, title: null },
-  { at: '2027-01-01T00:00:00-05:00', src: null, title: null },   // the last song, and the album
-].map((s) => ({ ...s, t: new Date(s.at).getTime() }));
-const STARTED = new Date('2026-10-09T00:00:00-04:00').getTime();   // week one began
-
-// Local preview only (http://localhost:3017/?preview=2): pretend song two is out, using the local mp3.
-// Never active on the real site.
-const PREVIEW = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has('preview')
-  ? clampInt(+new URLSearchParams(location.search).get('preview') || 1, 1, 12) : 0;
-function clampInt(v, lo, hi) { return Math.min(hi, Math.max(lo, Math.round(v))); }
-if (PREVIEW) SONGS.slice(0, PREVIEW).forEach((s, i) => { s.src ||= `tracks/${String(i + 1).padStart(2, '0')}.mp3`; });
+  { src: 'tracks/01.mp3', secs: 203, look: 'angel', title: 'IM SO INLOVE' },
+  { src: 'tracks/02.mp3', secs: 248, look: 'render', title: 'SIMULATION' },
+  { src: 'tracks/03.mp3', secs: 213, look: 'trip', title: 'WHERE DOES LIFE GO? Ft - Juan Duran' },
+  { src: 'tracks/04.mp3', secs: 179, look: 'sun', title: 'BABY MONKEY' },
+  { src: 'tracks/05.mp3', secs: 142, look: 'china', title: 'CHINA' },
+  { src: 'tracks/06.mp3', secs: 212, look: 'lonely', title: 'IM SO LONELY' },
+  { src: 'tracks/07.mp3?v=2', secs: 233, look: 'dreams', title: 'DREAMS TO REMEMBER' },
+  { src: 'tracks/08.mp3?v=2', secs: 321, look: 'revolution', title: 'REVOLUTION' },
+  { src: 'tracks/09.mp3', secs: 189, look: 'cover', title: 'hey u' },
+  { src: 'tracks/10.mp3', secs: 210, look: 'cover', title: 'Sun Girl' },
+  { src: 'tracks/11.mp3', secs: 137, look: 'cover', title: 'Beauty Morning' },
+  { src: 'tracks/12.mp3', secs: 216, look: 'cover', title: 'i am god' },
+];
 
 // The guestbook lives in Supabase (see supabase.sql). Both values are meant to be public:
 // visitors can only do what the functions in supabase.sql allow.
@@ -361,7 +400,7 @@ async function rpc(fn, args = {}) {
 }
 const table = async (name, query) => (await fetch(`${BACKEND.url}/rest/v1/${name}?${query}`, { headers: headers() })).json();
 let clockSkew = 0;                             // server time minus this device's time
-const now = () => Date.now() + clockSkew + (PREVIEW ? Math.max(0, SONGS[PREVIEW - 1].t + 60000 - Date.now() - clockSkew) : 0);
+const now = () => Date.now() + clockSkew;
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 
@@ -414,135 +453,96 @@ const ICON = {
 
 
 
-/* ---------------- the countdown, spelled out ---------------- */
-const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
-  'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
-const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-const words = (n) => n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
-const part = (n, w) => `${words(n)} ${w}${n === 1 ? '' : 's'}`;
-function spelled(ms) {
-  const s = Math.max(0, Math.floor(ms / 1000));
-  const bits = [];
-  const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, sec = s % 60;
-  if (d) bits.push(part(d, 'day'));
-  if (d || h) bits.push(part(h, 'hour'));
-  if (d || h || m) bits.push(part(m, 'minute'));
-  const last = part(sec, 'second');
-  return bits.length ? `${bits.join(', ')} and ${last}` : last;
-}
-const short = (ms) => {
-  const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400);
-  const hms = [Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].map((v) => String(v).padStart(2, '0')).join(':');
-  return d ? `${d}d ${hms}` : hms;
-};
-const songName = (i) => SONGS[i].title || `song ${words(i + 1)}`;
-const dateOf = (i) => new Date(SONGS[i].date || SONGS[i].t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }).toLowerCase();
-
-
-
 /* ================================================================================================
-   a message, late at night
-   No interface: someone writes to you, a line at a time. The newest song, the ones before it, the
-   countdown, how many are listening with you, the cover everyone signs, and miko.
+   the album page: the cover, play, twelve songs, a player along the bottom
    ================================================================================================ */
 document.querySelectorAll('#toolbox [data-tool]').forEach((b) => { b.querySelector('img').src = ICON[b.dataset.tool]; });
 $('undo').querySelector('img').src = ICON.undo;
 $('clear').querySelector('img').src = ICON.clear;
 
 const audio = $('audio');
-let playingIdx = -1, peersText = '', others = 0, shown = -1;
+let playingIdx = -1;
 const say = (text, hold = 4000) => { msg.textContent = text; clearTimeout(say.t); if (hold) say.t = setTimeout(() => { if (msg.textContent === text) msg.textContent = ''; }, hold); };
 const PLAY_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .6.7 1 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2C3.7.8 3 1.2 3 1.8z" fill="currentColor"/></svg>';
-const thread = $('thread');
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-const released = () => SONGS.filter((s) => s.t <= now()).length;          // how many fridays have come
-const playable = (i) => SONGS[i].t <= now() && !!SONGS[i].src;          // and which of them have a song yet
+const clock = (sec) => isFinite(sec) ? `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}` : '–:––';
+const songName = (i) => SONGS[i].title;
+const lookOf = (i) => SONGS[i]?.look;
 
-function buildThread() {
-  const out = released();
-  thread.innerHTML = '';
-  const L = [el('h1', 'line top', '1st album <span>out jan 1</span>')];
-  L.push(el('p', 'line intro', 'a new song every week for 12 weeks straight.'));
-  if (out) {
-    let n = out - 1; while (n > 0 && !SONGS[n].src) n--;              // the newest song that's actually here
-    const wk = el('p', 'line intro', `this week: <button class="link" id="weekSong">${songName(n)}</button>`);
-    L.push(wk);
-  }
-  const ol = el('ol', 'line songs');
-  SONGS.forEach((_, i) => {
-    const isOut = playable(i);
-    const li = el('li', isOut ? '' : 'empty', `<span class="n">${i + 1}</span><span class="t">${isOut ? songName(i) : ''}</span><span class="d">${dateOf(i)}</span>`);
-    li.dataset.i = i;
-    if (isOut) {
-      li.tabIndex = 0; li.setAttribute('role', 'button');
-      li.onclick = () => choose(li, i);
-      li.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(li, i); } };
-    }
-    ol.append(li);
-  });
-  L.push(ol);
-  const cover = el('div', 'line album');
-  const thumb = el('canvas'); thumb.id = 'coverThumb'; thumb.width = thumb.height = 480; thumb.title = 'sign the album art'; thumb.onclick = () => openSheet(true);
-  cover.append(thumb); L.push(cover);
-  L.push(el('p', 'line small extras', '<button class="link" id="signLink">sign the album art</button><button class="link" id="mikoLink">miko</button>'));
-  L.forEach((x) => { x.classList.add('on'); thread.append(x); });
-  $('signLink').onclick = () => openSheet(true);
-  if ($('weekSong')) { let n = out - 1; while (n > 0 && !SONGS[n].src) n--; $('weekSong').onclick = () => play(n); }
-  $('mikoLink').onclick = () => peek(true);
-  albumChanged(); markPlaying(); tick();
-}
-function tick() {
-  const t = now(), out = released();
-  if (shown >= 0 && out !== shown) buildThread();        // a new song arrived while you were here
-  shown = out;
-  windowTick(t);
-}
-const markPlaying = () => thread.querySelectorAll('.songs li').forEach((li) => li.classList.toggle('playing', +li.dataset.i === playingIdx && !audio.paused));
+SONGS.forEach((s, i) => {
+  const li = el('li'), b = el('button', '', `<span class="n"><b>${i + 1}</b>${PLAY_SVG}<span class="bars"><i></i><i></i><i></i></span></span><span class="t">${s.title}</span><span class="d">${clock(s.secs)}</span>`);
+  b.onclick = () => { if (i === playingIdx) togglePlay(); else { order = inOrder(); play(i); } };
+  li.append(b); $('songs').append(li);
+});
+$('meta').textContent = RELEASED;
+$('sum').textContent = `${SONGS.length} songs, ${Math.round(SONGS.reduce((a, s) => a + s.secs, 0) / 60)} minutes`;
+$('signLink').onclick = () => openSheet(true);
+$('mikoLink').onclick = () => peek(true);
 
-/* ---------------- the song: the whole screen, a bar to steer it, back to come back ---------------- */
-function choose(li, i) {
-  if (li.classList.contains('flash')) return;
-  play(i);
-  let n = 0;
-  const blink = () => { li.classList.toggle('flash'); if (++n < 4) setTimeout(blink, 75); else setTimeout(() => li.classList.remove('flash'), 120); };
-  blink();
+const tick = () => windowTick(now());
+function markPlaying() {
+  document.querySelectorAll('#songs li').forEach((li, i) => { li.classList.toggle('current', i === playingIdx); li.classList.toggle('playing', i === playingIdx && playing()); });
+  $('playAll').classList.toggle('on', playing()); $('playAllText').textContent = playing() ? 'Pause' : 'Play';
+  ['lPlay', 'nowPlay'].forEach((id) => { $(id).classList.toggle('on', playing()); $(id).setAttribute('aria-label', playing() ? 'pause' : 'play'); });
 }
+
+/* ---------------- playing: one song runs into the next, in order or shuffled ---------------- */
+const inOrder = () => SONGS.map((_, i) => i);
+let order = inOrder();
 function play(i) {
   const s = SONGS[i];
-  if (!s.src) return;
-  if (playingIdx !== i || audio.ended || !audio.src) {
-    if (playingIdx !== i) audio.src = s.src; else audio.currentTime = 0;
-    playingIdx = i; hear(s.src);
-    $('lTitle').textContent = $('nowTitle').textContent = songName(i);
-  }
+  if (!s) return;
+  if (playingIdx !== i) { playingIdx = i; audio.src = s.src; } else if (audio.ended) audio.currentTime = 0;
+  $('lTitle').textContent = $('nowTitle').textContent = s.title;
   audio.play().catch(() => {});
   document.body.classList.add('has-song');
-  listen(true);
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, album: '1st album', artwork: [{ src: new URL('img/cover.jpg', location.href).href, sizes: '1492x1492', type: 'image/jpeg' }] });
+  if (document.body.classList.contains('listening')) listen(true);           // the visuals follow along
+  markPlaying();
 }
+function step(d) {
+  if (d < 0 && audio.currentTime > 3) { audio.currentTime = 0; return; }
+  const k = order.indexOf(playingIdx) + d;
+  if (k >= 0 && k < order.length) play(order[k]); else if (d < 0) audio.currentTime = 0; else { audio.pause(); listen(false); }
+}
+$('playAll').onclick = () => { if (playingIdx >= 0 && !audio.ended) togglePlay(); else { order = inOrder(); play(0); } };
+$('shuffle').onclick = () => {
+  order = inOrder();
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  if (order[0] === playingIdx) order.push(order.shift());
+  play(order[0]);
+};
+if ('mediaSession' in navigator) for (const [k, f] of [['play', () => audio.play()], ['pause', () => audio.pause()], ['previoustrack', () => step(-1)], ['nexttrack', () => step(1)], ['seekto', (e) => { audio.currentTime = e.seekTime; }]]) { try { navigator.mediaSession.setActionHandler(k, f); } catch {} }
 function togglePlay() { if (playingIdx < 0) return; if (audio.paused || audio.ended) audio.play().catch(() => {}); else audio.pause(); }
+let lookOn = null;
 function listen(on) {
-  if (on && !document.body.classList.contains('listening')) { sizeViz(); vx.fillStyle = ox.fillStyle = '#000'; vx.fillRect(0, 0, vc.width, vc.height); ox.fillRect(0, 0, out.width, out.height); wake(); }
+  const look = on ? lookOf(playingIdx) : null;
+  if (on && lookOn !== look) { sizeViz(); vx.fillStyle = ox.fillStyle = '#000'; vx.fillRect(0, 0, vc.width, vc.height); ox.fillRect(0, 0, out.width, out.height); wake(); }
+  lookOn = look;
+  if (on) hear(SONGS[playingIdx].src);
   document.body.classList.toggle('listening', on);
-  creditFor(null);
-  document.body.classList.toggle('gl-song', playingIdx === 2);
-  if (on && playingIdx === 2) tripStart(); else tripStop();
-  if (!on || playingIdx !== 3) sun.clips.forEach((c) => c.el && !c.el.paused && c.el.pause());
+  document.body.classList.toggle('gl-song', look === 'trip');
+  creditFor(look === 'trip' ? trip.cur?.clip : look === 'sun' ? sun.cur : null);
+  if (look === 'trip') { tripStart(); trip.cur?.clip?.el?.play().catch(() => {}); } else tripStop();
+  if (look === 'sun') sun.cur?.el?.play().catch(() => {}); else sun.clips.forEach((c) => c.el && !c.el.paused && c.el.pause());
   $('listen').setAttribute('aria-hidden', String(!on));
 }
 const playing = () => !audio.paused && !audio.ended;
 function showTime() {
   const f = audio.duration ? audio.currentTime / audio.duration : 0, txt = `${clock(audio.currentTime)} / ${clock(audio.duration)}`;
-  $('lTime').textContent = txt; $('nowTime').textContent = clock(audio.currentTime);
+  $('lTime').textContent = txt; $('nowTime').textContent = clock(audio.currentTime); $('nowLen').textContent = clock(audio.duration || SONGS[playingIdx]?.secs);
   document.querySelectorAll('.seek i').forEach((b) => { b.style.width = (f * 100).toFixed(2) + '%'; });
 }
-const clock = (sec) => isFinite(sec) ? `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}` : '–:––';
-['play', 'pause', 'ended'].forEach((ev) => audio.addEventListener(ev, () => { ['lPlay', 'nowPlay'].forEach((id) => $(id).classList.toggle('on', playing())); markPlaying(); }));
+['play', 'pause', 'ended'].forEach((ev) => audio.addEventListener(ev, markPlaying));
 audio.addEventListener('timeupdate', showTime);
 audio.addEventListener('loadedmetadata', showTime);
-audio.addEventListener('ended', () => setTimeout(() => { if (audio.ended) listen(false); }, 2200));
+audio.addEventListener('ended', () => step(1));
 $('lPlay').onclick = togglePlay;
 $('back').onclick = () => listen(false);
-$('now').onclick = (e) => { if (e.target.closest('#nowPlay')) togglePlay(); else listen(true); };
+$('nowPlay').onclick = togglePlay;
+$('pPrev').onclick = $('lPrev').onclick = () => step(-1);
+$('pNext').onclick = $('lNext').onclick = () => step(1);
+$('pOpen').onclick = $('pViz').onclick = () => listen(true);
 document.querySelectorAll('.seek').forEach((bar) => {
   const to = (e) => { const r = bar.getBoundingClientRect(); if (audio.duration) { audio.currentTime = clamp((e.clientX - r.left) / r.width, 0, 1) * audio.duration; showTime(); } };
   bar.addEventListener('pointerdown', (e) => { bar.setPointerCapture(e.pointerId); bar.dataset.drag = 1; to(e); });
@@ -801,7 +801,7 @@ $('devForm').onsubmit = async (e) => {
   try {
     if (await rpc('dev_check', { p_code: code })) {
       devCode = code; try { localStorage.setItem('devcode', code); } catch {}
-      devOn(); $('devMsg').textContent = 'dev tools on. open sign the album art: the bucket is next to the stickers.'; $('devCode').value = '';
+      devOn(); $('devMsg').textContent = 'dev tools on. open the signatures: the bucket is next to the stickers.'; $('devCode').value = '';
     } else $('devMsg').textContent = 'no.';
   } catch (err) { $('devMsg').textContent = err.message; }
 };
@@ -943,7 +943,27 @@ function frameDreams() {
   }
   ox.globalCompositeOperation = 'source-over';
 }
-const LOOK = { 0: () => frame(performance.now()), 1: () => frameRender(performance.now()), 2: frameTrip, 3: frameSun, 4: frameChina, 5: frameLonely, 6: frameRevolution, 7: frameDreams };
+/* ---------------- the cover, up close ----------------
+   For the songs with no visuals of their own: the album art fills the screen and the camera wanders
+   slowly over the paint, from one part to another, leaning in a little with the bass. */
+const art = new Image(); art.src = 'img/cover.jpg';
+const SPOTS = [[.42, .5], [.24, .3], [.74, .38], [.62, .72], [.34, .74], [.5, .3], [.78, .7]];
+function frameCover() {
+  const W = out.width, H = out.height, t = viz.t, B = viz.bass, K = viz.kick, long = 14, n = SPOTS.length;
+  if (!art.naturalWidth) return;
+  const A = art.naturalWidth, x0 = A * .135, y0 = A * .135, S = A * .73;        // only the painting, not its black frame
+  const shot = (k, a) => {
+    const [cx, cy] = SPOTS[(k + playingIdx) % n], [dx, dy] = SPOTS[(k + playingIdx + 2) % n], f = (t - k * long) / (long + 3);
+    const size = S * (.5 + .1 * Math.sin(k * 2.3)) * (1 - B * .05 - K * .012) * (1 + f * .12), s = Math.max(W, H), w = size * W / s, h = size * H / s;
+    const x = clamp(x0 + S * (cx + (dx - cx) * f * .3) - w / 2, x0, x0 + S - w), y = clamp(y0 + S * (cy + (dy - cy) * f * .3) - h / 2, y0, y0 + S - h);
+    ox.globalAlpha = a; ox.drawImage(art, x, y, w, h, 0, 0, W, H);
+  };
+  ox.globalCompositeOperation = 'source-over';
+  const k = Math.floor(t / long), into = t - k * long;
+  if (into < 3 && k > 0) { shot(k - 1, 1); const a = into / 3; shot(k, a * a * (3 - 2 * a)); } else shot(k, 1);
+  ox.globalAlpha = 1;
+}
+const LOOK = { angel: () => frame(performance.now()), render: () => frameRender(performance.now()), trip: frameTrip, sun: frameSun, china: frameChina, lonely: frameLonely, revolution: frameRevolution, dreams: frameDreams, cover: frameCover };
 
 /* ---------------- the cover ---------------- */
 function openSheet(on) {
@@ -952,16 +972,8 @@ function openSheet(on) {
   else { sel = null; redraw(); }
 }
 $('done').onclick = () => openSheet(false);
-// the little cover in the conversation follows every stroke
-function albumChanged() {
-  const c = $('coverThumb'); if (!c) return;
-  const g = c.getContext('2d'), S = c.width;
-  g.globalCompositeOperation = 'source-over'; g.fillStyle = '#f5f3ed'; g.fillRect(0, 0, S, S);
-  g.globalCompositeOperation = 'multiply'; paintAlbum(g, S, true); g.globalCompositeOperation = 'source-over';
-}
-
 /* ---------------- miko ----------------
-   She peeks up from the bottom of the screen. Tap her and hearts come out. */
+   She peeks up from the bottom of the screen.  */
 let mikoReady = null;
 async function loadMiko() { const img = $('mikoImg'); img.src = 'img/miko.png'; await img.decode(); }
 const mbox = $('peek');
@@ -975,7 +987,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT') return;
   if (e.key === 'Escape') { if (document.body.classList.contains('listening')) listen(false); else if (document.body.classList.contains('signing')) openSheet(false); else peek(false); }
-  if (e.key === ' ' && document.body.classList.contains('listening')) { e.preventDefault(); togglePlay(); }
+  if (e.key === ' ' && playingIdx >= 0 && !document.body.classList.contains('signing') && e.target.tagName !== 'BUTTON') { e.preventDefault(); togglePlay(); }
 });
 
 const viz = { an: null, spec: null, freq: new Uint8Array(512), t: 0, bass: 0, mid: 0, high: 0, kick: 0, avg: 0 };
@@ -1062,8 +1074,6 @@ async function ping() {
     const sent = Date.now();
     const r = await rpc('ping', { p_id: me });
     clockSkew = r.now - (sent + Date.now()) / 2;   // trust the server's clock, not this device's
-    others = Math.max(0, r.peers - 1);                                   // the people here with you, right now
-    peersText = others ? `${words(Math.min(others, 99))} ${others === 1 ? 'other person is' : 'others are'} listening right now.` : '';
     tick();
   } catch {}
 }
@@ -1246,7 +1256,6 @@ function redraw() {
     Object.assign($('delMark').style, { left: clamp((b.x1 + 6) / 10, 3, 97) + '%', top: clamp((b.y0 - 6) / 10, 3, 97) + '%' });
   }
   $('delMark').classList.toggle('on', !!(sel && pen.tool !== 'brush' && mine.includes(sel)));
-  albumChanged();
 }
 // where a word or sticker sits, in thousandths
 const measure = document.createElement('canvas').getContext('2d');
@@ -1481,19 +1490,14 @@ function renderCount() {
   $('sigCount').textContent = n ? `${n} ${n === 1 ? 'signature' : 'signatures'}` : '';
 }
 
-// Twelve weeks of signing, then it closes and we sign it.
-const WEEK = 7 * 86400000;
+// Signing closes on its own; the signatures stay.
 function windowTick(t) {
   if (!win) return;
   const isClosed = t >= win.closes;
-  const week = clamp(Math.floor((t - win.opens) / WEEK) + 1, 1, 12);
-  const signedByUs = entries.some((s) => s.artist);
-  const label = isClosed ? (signedByUs ? 'signed by us' : 'closed') : `week ${week} of 12`;
-  $('week').textContent = label;
   if (isClosed && !closed && !ADMIN_KEY) {
     closed = true;
     document.body.classList.add('closed');
-    say(signedByUs ? 'twelve weeks of you. then we signed it.' : 'twelve weeks are up. now we sign it.', 0);
+    say('signing is closed. thank you.', 0);
   }
 }
 
@@ -1509,7 +1513,7 @@ async function load() {
       paintings = Array.isArray(paint) ? paint : [];
     } catch {}
   }
-  renderCount(); redraw(); albumChanged();
+  renderCount(); redraw();
   tick();
   // the hands used on the album, so they draw in the right writing
   const fams = new Set([...entries.map((s) => s.font || 'Caveat'), ...HANDS]);
@@ -2117,17 +2121,16 @@ function loop(t) {
   requestAnimationFrame(loop);
   const dt = Math.min(.1, (t - lastT) / 1000); lastT = t;
   viz.t += dt; levels(viz.t);
-  if (document.body.classList.contains('listening')) (LOOK[playingIdx] || frameLight)(dt);
+  if (document.body.classList.contains('listening')) (LOOK[lookOf(playingIdx)] || frameLight)(dt);
 }
 addEventListener('resize', () => { if (document.body.classList.contains('listening')) sizeViz(); });
 new ResizeObserver(() => { if (document.body.classList.contains('signing')) fitCanvas(); }).observe(sleeve);
-buildThread();
 updateTools();
 setInterval(tick, 1000);
 ping(); setInterval(ping, 20000);
 load();
 requestAnimationFrame(loop);
-window.app = { play, listen, openSheet, peek, buildThread, get playingIdx() { return playingIdx; }, mine: () => mine, viz };
+window.app = { play, listen, openSheet, peek, step, get playingIdx() { return playingIdx; }, mine: () => mine, viz };
 
 </script>
 </body>
