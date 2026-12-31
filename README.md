@@ -1,13 +1,13 @@
-# 1stalbum
+# The Mark D'Angelo Anthology
 
 The album, out now: twelve songs, one page, laid out like an album in a music app. The cover, play and shuffle,
 the tracklist, a player along the bottom. One song runs into the next. "visuals" opens the song full screen;
-every song has its own look (`LOOK` in `docs/index.html`), and the last four wander over the cover art.
+they wander over the cover art. Each song's first visuals are kept but hidden: set
+`FIRST_LOOKS = true` in `docs/index.html` to bring them back.
 Songs play straight from the mp3; the visuals read a spectrum computed from the same file.
 
 - `docs/img/cover.jpg` (and `cover-small.jpg`): the official album art.
 - `docs/tracks/01.mp3` to `12.mp3`: in album order. The order, titles and lengths are the `SONGS` list.
-- `docs/img/miko.png` + `miko.json`: Miko cut out from our photo.
 - `docs/stickers.js`: the 32 pixel stickers. Their ids must match `sticker_ids` in `supabase.sql`.
 
 - **Site:** GitHub Pages, published from the `docs/` folder on `main` (Settings → Pages → Deploy from a branch).

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0b0a">
-<title>1st album - Mark D'Angelo</title>
+<title>The Mark D'Angelo Anthology</title>
 <meta name="description" content="album out now. 12 songs.">
 <meta property="og:type" content="music.album">
-<meta property="og:title" content="1st album - Mark D'Angelo">
+<meta property="og:title" content="The Mark D'Angelo Anthology">
 <meta property="og:description" content="album out now. 12 songs.">
 <meta property="og:url" content="https://smiazon.github.io/1stalbum/">
 <meta property="og:image" content="https://smiazon.github.io/1stalbum/img/cover.jpg">
@@ -75,16 +75,8 @@
   .after { margin: 26px 12px 0; font-size: 13px; line-height: 1.5; color: var(--soft); }
   .after p { margin: 0 0 18px; }
   .thanks { font-size: 12px; }
-  .foot { font-size: 12px; color: var(--soft); display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
   #credits { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(0, 0, 0, .7); padding: 16px; }
   #credits[hidden] { display: none; }
-  #devDot { background: none; border: 0; padding: 0 4px; margin-left: auto; color: rgba(239, 230, 216, .22); font-size: 12px; cursor: pointer; }
-  #devDot:hover, body.dev #devDot { color: var(--warm); }
-  #devBox { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(0, 0, 0, .7); padding: 16px; }
-  #devBox[hidden] { display: none; }
-  #devBox .box { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: min(360px, 100%); padding: 18px; border-radius: 16px; background: #17120f; border: 1px solid var(--hair); }
-  #devBox .field { flex: 1; min-width: 120px; letter-spacing: .3em; text-align: center; }
-  #devBox .small { width: 100%; margin: 4px 0 0; font-size: 12.5px; color: var(--soft); min-height: 16px; }
   .toolbox [data-tool="bucket"] { display: none; }
   body.dev .toolbox [data-tool="bucket"] { display: grid; }
   #credits .box { width: min(560px, 100%); max-height: 80dvh; overflow: auto; padding: 20px 22px; border-radius: 16px; background: #17120f; border: 1px solid var(--hair); font-size: 12.5px; color: var(--soft); }
@@ -214,32 +206,6 @@
   .owner .btn { border: 1px solid rgba(255, 255, 255, .2); background: none; border-radius: 8px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
   .msg { font-size: 12.5px; color: var(--soft); min-height: 18px; }
   body.closed #tools .toolbox, body.closed #tools .tray, body.closed #signForm { display: none; }
-  .mikoArt { position: absolute; inset: 0; transform-origin: 62% 40%; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
-  .mikoArt img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none;
-                 }
-  #peek.happy .mikoArt { animation: hop .6s cubic-bezier(.3, 1.6, .5, 1); }
-  @keyframes hop { 30% { translate: 0 -5%; } 60% { translate: 0 0; } 75% { translate: 0 -1.5%; } }
-  /* her eyes: a dark ball, a pupil and a catchlight that look at you */
-  .eye { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, #3a2519 0 52%, #150d09 74%); overflow: hidden; pointer-events: none; }
-  .eye .pupil { position: absolute; left: 50%; top: 50%; width: 66%; height: 66%; border-radius: 50%; background: #070404;
-                transform: translate(calc(-50% + var(--px, 0px)), calc(-50% + var(--py, 0px))); transition: transform .12s ease-out; }
-  .eye .glint { position: absolute; left: 50%; top: 50%; width: 22%; height: 22%; border-radius: 50%; background: rgba(255,255,255,.88); box-shadow: 0 0 2px rgba(255,255,255,.6);
-                transform: translate(calc(-50% + var(--gx, 0px)), calc(-50% + var(--gy, 0px))); transition: transform .12s ease-out; }
-  .eye .glint2 { position: absolute; left: 62%; top: 64%; width: 12%; height: 12%; border-radius: 50%; background: rgba(255,255,255,.7); }
-  .lid { position: absolute; border-radius: 50%; transform: translate(-50%, -50%) scaleY(0); transform-origin: 50% 0; transition: transform .07s ease-in; pointer-events: none; }
-  #peek.blink .lid, #peek.happy .lid { transform: translate(-50%, -50%) scaleY(1); }
-  .happyEye { position: absolute; border: 3px solid #1a1110; border-color: #1a1110 transparent transparent transparent; border-radius: 50%; opacity: 0; transform: translate(-50%, -30%); transition: opacity .1s; pointer-events: none; }
-  .blush { position: absolute; border-radius: 50%; background: rgba(255, 110, 150, .55); filter: blur(4px); opacity: 0; transform: translate(-50%, -50%); transition: opacity .25s; pointer-events: none; }
-  #peek.happy .happyEye, #peek.happy .blush, #peek.pet .blush { opacity: 1; }
-  .pop { position: fixed; z-index: 4; pointer-events: none; image-rendering: pixelated; animation: rise 1.4s ease-out forwards; }
-  @keyframes rise { 0% { opacity: 0; transform: translate(-50%, 0) scale(.4); } 15% { opacity: 1; transform: translate(-50%, -10px) scale(1); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), -110px) scale(.9) rotate(var(--rot)); } }
-  #peek { position: fixed; left: 50%; bottom: -2px; width: min(320px, 74vw); aspect-ratio: 900 / 816; z-index: 6; transform: translate(-50%, 105%); transition: transform .6s cubic-bezier(.3, 1.25, .5, 1); }
-  body.peeking #peek { transform: translate(-50%, 30%); }
-  body:not(.peeking) #peek { visibility: hidden; transition: transform .6s cubic-bezier(.3, 1.25, .5, 1), visibility 0s linear .6s; }
-  body.has-song #peek { bottom: 66px; clip-path: inset(-20% -20% 0 -20%); z-index: 4; } body.has-song #peekBye { bottom: 90px; }
-  #peekBye { position: fixed; z-index: 7; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); opacity: 0; pointer-events: none; transition: opacity .4s .3s; font: italic 14px var(--book); color: var(--ink);
-              background: rgba(28, 23, 20, .9); border: 1px solid var(--hair); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
-  body.peeking #peekBye { opacity: 1; pointer-events: auto; }
 
   @media (max-width: 600px) {
     #album { padding: 28px 16px 140px; }
@@ -253,7 +219,6 @@
     #pViz { order: 1; } .mids { order: 2; } .keys { gap: 2px; } #pPrev, .prog span, #lPrev { display: none; } .key { width: 40px; height: 40px; }
     .prog { position: absolute; left: 0; right: 0; top: -7px; display: block; }
     .bar #lTime { font-size: 11px; }
-    #peek { width: min(460px, 100vw); } body.peeking #peek { transform: translate(-50%, 18%); }
   }
   @media (prefers-reduced-motion: reduce) { .pp::before, .bars i { animation: none !important; } }
 </style>
@@ -262,9 +227,9 @@
 <div class="glow" aria-hidden="true"><i></i></div>
 <main id="album">
   <header class="hero">
-    <img src="img/cover.jpg" width="1492" height="1492" alt="the 1st album cover: a red heart in a blur of bright paint">
+    <img src="img/cover.jpg" width="1492" height="1492" alt="The Mark D'Angelo Anthology cover: a red heart in a blur of bright paint">
     <div>
-      <h1>1st album</h1>
+      <h1>The Mark D'Angelo Anthology</h1>
       <p class="now">Mark D'Angelo</p>
       <p class="meta" id="meta"></p>
       <div class="btns"><button id="playAll"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .6.7 1 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2C3.7.8 3 1.2 3 1.8z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg><span id="playAllText">Play</span></button><button id="shuffle"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h2.500c3.500 0 4.500 8 8 8H15M1 12h2.500c1.300 0 2.200-1.100 2.900-2.500M8.600 6.500C9.300 5.100 10.200 4 11.500 4H15M12.800 1.800 15 4l-2.200 2.200M12.800 9.800 15 12l-2.200 2.200"/></svg>Shuffle</button></div>
@@ -274,9 +239,7 @@
   <footer class="after">
     <p id="sum"></p>
     <p class="thanks">thanks to everyone who's signed the album, you're a part of this project forever</p>
-    <div class="foot"><button class="link" id="signLink">see the signatures</button><span id="sigCount"></span><button class="link" id="mikoLink">miko</button><button id="devDot" aria-label="dev">✦</button></div>
   </footer>
-  <div id="devBox" hidden><form class="box" id="devForm"><input class="field" id="devCode" inputmode="numeric" autocomplete="off" placeholder="code" maxlength="12" aria-label="code"><button class="chip" type="submit">enter</button><button class="chip" type="button" id="devClose">close</button><p class="small" id="devMsg"></p></form></div>
 </main>
 
 <div id="player" role="region" aria-label="player">
@@ -358,8 +321,6 @@
   </div>
 </div>
 
-<div id="peek"><div class="mikoArt" id="mikoArt"><img id="mikoImg" alt="miko, an italian greyhound"></div></div>
-<button id="peekBye">bye miko</button>
 
 <audio id="audio" preload="none"></audio>
 <script src="stickers.js"></script>
@@ -367,7 +328,7 @@
 /* ---------------- the album ---------------- */
 // In album order. secs is the length of the file; look is the song's visuals (see LOOK).
 // The ?v= is there so a replaced file isn't served from a browser's cache: bump it when you swap an mp3.
-const RELEASED = 'December 31, 2026';
+const RELEASED = 'January 1st, 2027';
 const SONGS = [
   { src: 'tracks/01.mp3', secs: 203, look: 'angel', title: 'IM SO INLOVE' },
   { src: 'tracks/02.mp3', secs: 248, look: 'render', title: 'SIMULATION' },
@@ -378,8 +339,8 @@ const SONGS = [
   { src: 'tracks/07.mp3?v=2', secs: 233, look: 'dreams', title: 'DREAMS TO REMEMBER' },
   { src: 'tracks/08.mp3?v=2', secs: 321, look: 'revolution', title: 'REVOLUTION' },
   { src: 'tracks/09.mp3', secs: 189, look: 'cover', title: 'hey u' },
-  { src: 'tracks/10.mp3', secs: 210, look: 'cover', title: 'Sun Girl' },
-  { src: 'tracks/11.mp3?v=2', secs: 137, look: 'cover', title: 'Beauty Morning' },
+  { src: 'tracks/10.mp3', secs: 210, look: 'cover', title: 'SUN GIRL' },
+  { src: 'tracks/11.mp3?v=2', secs: 137, look: 'cover', title: 'BEAUTY MORNING' },
   { src: 'tracks/12.mp3', secs: 216, look: 'cover', title: 'i am god' },
 ];
 
@@ -469,7 +430,9 @@ const PLAY_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const clock = (sec) => isFinite(sec) ? `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}` : '–:––';
 const songName = (i) => SONGS[i].title;
-const lookOf = (i) => SONGS[i]?.look;
+// Every song has the cover visuals for now. Each song's first look is still here: set this to true to bring them back.
+const FIRST_LOOKS = false;
+const lookOf = (i) => FIRST_LOOKS ? SONGS[i]?.look : 'cover';
 
 SONGS.forEach((s, i) => {
   const li = el('li'), b = el('button', '', `<span class="n"><b>${i + 1}</b>${PLAY_SVG}<span class="bars"><i></i><i></i><i></i></span></span><span class="t">${s.title}</span><span class="d">${clock(s.secs)}</span>`);
@@ -478,8 +441,6 @@ SONGS.forEach((s, i) => {
 });
 $('meta').textContent = `album out now · ${RELEASED}`;
 $('sum').textContent = `${SONGS.length} songs, ${Math.round(SONGS.reduce((a, s) => a + s.secs, 0) / 60)} minutes`;
-$('signLink').onclick = () => openSheet(true);
-$('mikoLink').onclick = () => peek(true);
 
 const tick = () => windowTick(now());
 function markPlaying() {
@@ -498,7 +459,7 @@ function play(i) {
   $('lTitle').textContent = $('nowTitle').textContent = s.title;
   audio.play().catch(() => {});
   document.body.classList.add('has-song');
-  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: "Mark D'Angelo", album: '1st album', artwork: [{ src: new URL('img/cover.jpg', location.href).href, sizes: '1492x1492', type: 'image/jpeg' }] });
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s.title, artist: "Mark D'Angelo", album: "The Mark D'Angelo Anthology", artwork: [{ src: new URL('img/cover.jpg', location.href).href, sizes: '1492x1492', type: 'image/jpeg' }] });
   if (document.body.classList.contains('listening')) listen(true);           // the visuals follow along
   markPlaying();
 }
@@ -790,24 +751,6 @@ function frameSun() {
   ox.globalCompositeOperation = 'source-over';
   ox.fillStyle = '#000'; const bar = H * .055; ox.fillRect(0, 0, W, bar); ox.fillRect(0, H - bar, W, bar);
 }
-// the dev door: a faint star at the end of the last line. The code is checked by the database, not here.
-let devCode = null;
-try { devCode = localStorage.getItem('devcode'); } catch {}
-const devOn = () => { document.body.classList.add('dev'); $('contact').placeholder = 'dev · no email needed'; };
-if (devCode) devOn();
-$('devDot').onclick = () => { $('devBox').hidden = false; $('devMsg').textContent = devCode ? 'dev tools are on. the bucket is in the signing tools.' : ''; setTimeout(() => $('devCode').focus(), 50); };
-$('devClose').onclick = () => { $('devBox').hidden = true; };
-$('devForm').onsubmit = async (e) => {
-  e.preventDefault();
-  const code = $('devCode').value.trim();
-  try {
-    if (await rpc('dev_check', { p_code: code })) {
-      devCode = code; try { localStorage.setItem('devcode', code); } catch {}
-      devOn(); $('devMsg').textContent = 'dev tools on. open the signatures: the bucket is next to the stickers.'; $('devCode').value = '';
-    } else $('devMsg').textContent = 'no.';
-  } catch (err) { $('devMsg').textContent = err.message; }
-};
-
 // who filmed the clip on screen: a small credit in the corner while it plays (the licences ask for it)
 function creditFor(clip) { $('clipCredit').textContent = clip ? `film: ${clip.author}, ${clip.license}` : ''; }
 
@@ -970,25 +913,15 @@ const LOOK = { angel: () => frame(performance.now()), render: () => frameRender(
 /* ---------------- the cover ---------------- */
 function openSheet(on) {
   document.body.classList.toggle('signing', on);
-  if (on) { peek(false); requestAnimationFrame(() => requestAnimationFrame(fitCanvas)); }
+  if (on) { requestAnimationFrame(() => requestAnimationFrame(fitCanvas)); }
   else { sel = null; redraw(); }
 }
 $('done').onclick = () => openSheet(false);
-/* ---------------- miko ----------------
-   She peeks up from the bottom of the screen.  */
-let mikoReady = null;
-async function loadMiko() { const img = $('mikoImg'); img.src = 'img/miko.png'; await img.decode(); }
-const mbox = $('peek');
-function peek(on) {
-  if (on) { mikoReady ||= loadMiko().catch(() => {}); mikoReady.then(() => document.body.classList.add('peeking')); }
-  else document.body.classList.remove('peeking');
-}
-$('peekBye').onclick = () => peek(false);
 const rand = (a, b) => a + Math.random() * (b - a);
 
 addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT') return;
-  if (e.key === 'Escape') { if (document.body.classList.contains('listening')) listen(false); else if (document.body.classList.contains('signing')) openSheet(false); else peek(false); }
+  if (e.key === 'Escape') { if (document.body.classList.contains('listening')) listen(false); else if (document.body.classList.contains('signing')) openSheet(false); }
   if (e.key === ' ' && playingIdx >= 0 && !document.body.classList.contains('signing') && e.target.tagName !== 'BUTTON') { e.preventDefault(); togglePlay(); }
 });
 
@@ -1416,13 +1349,13 @@ if (ADMIN_KEY) {
     const name = nameAt(x, y);
     if (name) {
       if (!confirm(`hide "${name.name}"? it's kept, and can be brought back.`)) return;
-      try { await rpc('remove_signature', { p_key: ADMIN_KEY, p_id: name.id }); entries = entries.filter((s) => s !== name); renderCount(); redraw(); }
+      try { await rpc('remove_signature', { p_key: ADMIN_KEY, p_id: name.id }); entries = entries.filter((s) => s !== name); redraw(); }
       catch (err) { say(err.message); }
       return;
     }
     const hit = paintingAt(x, y);
     if (hit && confirm("hide this signature? it's kept, and can be brought back.")) {
-      try { await rpc('remove_drawing', { p_key: ADMIN_KEY, p_id: hit.id }); paintings = paintings.filter((d) => d !== hit); renderCount(); redraw(); }
+      try { await rpc('remove_drawing', { p_key: ADMIN_KEY, p_id: hit.id }); paintings = paintings.filter((d) => d !== hit); redraw(); }
       catch (err) { say(err.message); }
     }
   });
@@ -1467,19 +1400,17 @@ $('signForm').addEventListener('submit', async (e) => {
       entries.push(s);
     } else {
       if (!mine.length) throw new Error('paint, write or stick something first.');
-      if (!ADMIN_KEY && !devCode && !$('name').value.trim()) { $('name').focus(); throw new Error('add your name.'); }
-      if (!ADMIN_KEY && !devCode && !$('contact').value.trim()) { $('contact').focus(); throw new Error('add your email or phone. only we see it.'); }
+      if (!ADMIN_KEY && !$('name').value.trim()) { $('name').focus(); throw new Error('add your name.'); }
+      if (!ADMIN_KEY && !$('contact').value.trim()) { $('contact').focus(); throw new Error('add your email or phone. only we see it.'); }
       say('signing…', 0);
-      const d = devCode
-        ? await rpc('dev_draw', { p_code: devCode, p_strokes: mine, p_name: $('name').value })
-        : ADMIN_KEY
+      const d = ADMIN_KEY
         ? await rpc('artist_draw', { p_key: ADMIN_KEY, p_strokes: mine, p_name: $('name').value })
         : await rpc('draw', { p_name: $('name').value, p_contact: $('contact').value, p_strokes: mine });
       if (!d) throw new Error('dev tools are locked again. enter the code.');
       paintings.push(d); mine = []; sel = null;
     }
     e.target.reset();
-    renderCount(); redraw(); updateTools();
+    redraw(); updateTools();
     say('thank you. you’re on it now.', 6000);
   } catch (err) {
     say(err.message || 'something went wrong, try again', 0);
@@ -1487,10 +1418,6 @@ $('signForm').addEventListener('submit', async (e) => {
   btn.disabled = false;
 });
 
-function renderCount() {
-  const n = entries.length + paintings.length;
-  $('sigCount').textContent = n ? `${n} ${n === 1 ? 'signature' : 'signatures'}` : '';
-}
 
 // Signing closes on its own; the signatures stay.
 function windowTick(t) {
@@ -1515,7 +1442,7 @@ async function load() {
       paintings = Array.isArray(paint) ? paint : [];
     } catch {}
   }
-  renderCount(); redraw();
+  redraw();
   tick();
   // the hands used on the album, so they draw in the right writing
   const fams = new Set([...entries.map((s) => s.font || 'Caveat'), ...HANDS]);
@@ -2130,9 +2057,9 @@ new ResizeObserver(() => { if (document.body.classList.contains('signing')) fitC
 updateTools();
 setInterval(tick, 1000);
 ping(); setInterval(ping, 20000);
-load();
+if (ADMIN_KEY) { load(); openSheet(true); }        // the signatures are only for the owner now
 requestAnimationFrame(loop);
-window.app = { play, listen, openSheet, peek, step, get playingIdx() { return playingIdx; }, mine: () => mine, viz };
+window.app = { play, listen, openSheet, step, get playingIdx() { return playingIdx; }, mine: () => mine, viz };
 
 </script>
 </body>
